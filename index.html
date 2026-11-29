@@ -1,0 +1,4423 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nederlands oefenen</title>
+<style>
+:root{
+  --bg:#f5f3ee;--surface:#fff;--ink:#1c2230;--muted:#636b7a;--line:#e2dfd6;
+  --accent:#2f5bd3;--accent-ink:#fff;--accent-bg:#e8eefc;
+  --good:#1d8657;--good-bg:#e3f4ec;--bad:#cc4137;--bad-bg:#fbe9e7;--warn:#a86a00;--warn-bg:#fdf1d8;
+  --shadow:0 1px 2px rgba(20,25,40,.06),0 8px 24px rgba(20,25,40,.08);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#13151a;--surface:#1d2028;--ink:#eceef3;--muted:#9aa1ae;--line:#2f333d;
+  --accent:#7d9bff;--accent-ink:#0e1430;--accent-bg:#232c48;
+  --good:#4cc38a;--good-bg:#17322a;--bad:#ff7d72;--bad-bg:#3a1f1d;--warn:#f0b54a;--warn-bg:#3a2e15;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#13151a;--surface:#1d2028;--ink:#eceef3;--muted:#9aa1ae;--line:#2f333d;
+  --accent:#7d9bff;--accent-ink:#0e1430;--accent-bg:#232c48;
+  --good:#4cc38a;--good-bg:#17322a;--bad:#ff7d72;--bad-bg:#3a1f1d;--warn:#f0b54a;--warn-bg:#3a2e15;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+#app{max-width:760px;margin:0 auto;padding:16px 16px 48px}
+button{font:inherit;color:inherit;cursor:pointer}
+h1{font-size:1.45rem;margin:0;line-height:1.2}
+h2{font-size:1.1rem;margin:22px 0 10px}
+.sub{color:var(--muted);margin:2px 0 0;font-size:.92rem}
+.bar{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.back{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 12px;flex:none}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+select{font:inherit;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-size:.95rem}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);transition:transform .12s}
+.tile:hover{transform:translateY(-2px)}
+.tile .ico{font-size:1.6rem}
+.tile b{font-size:1.08rem}
+.tile .meta{color:var(--muted);font-size:.88rem}
+.tile .prog{margin-top:6px;font-size:.82rem;font-weight:600;color:var(--accent);background:var(--accent-bg);padding:2px 9px;border-radius:999px}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.item small{display:block;color:var(--muted)}
+.badge{flex:none;font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--line);color:var(--muted)}
+.badge.ok{background:var(--good-bg);color:var(--good)}
+.badge.mid{background:var(--warn-bg);color:var(--warn)}
+.task{background:var(--accent-bg);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:.95rem}
+.msg{min-height:1.5em;font-weight:600;margin:8px 0}
+.msg.bad{color:var(--bad)} .msg.good{color:var(--good)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;padding:10px;border:2px dashed var(--line);border-radius:14px;margin-bottom:14px}
+.card-chip{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;box-shadow:var(--shadow);font-size:.95rem;text-align:left;touch-action:manipulation}
+.card-chip.sel{outline:3px solid var(--accent);border-color:var(--accent)}
+.card-chip.wasbad{border-left:4px solid var(--bad)}
+.card-chip.placed{box-shadow:none;background:var(--good-bg);border-color:transparent;cursor:default}
+.cols{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.col{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:10px;min-height:120px;text-align:left;display:flex;flex-direction:column;gap:6px}
+.col h3{margin:0 0 4px;font-size:.98rem}
+.col.armed{border-color:var(--accent);background:var(--accent-bg)}
+.flash-bad{animation:shake .35s;border-color:var(--bad)!important;background:var(--bad-bg)!important}
+.flash-good{animation:pop .3s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.04)}100%{transform:scale(1)}}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 18px;font-weight:600}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.good{background:var(--good);border-color:var(--good);color:#fff}
+.btn.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.row.center{justify-content:center}
+/* flashcards */
+.flash{position:relative;width:100%;min-height:230px;border:none;background:var(--surface);border-radius:20px;box-shadow:var(--shadow);padding:28px 22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.flash .kind{position:absolute;top:12px;left:16px;font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.flash .front{font-size:1.6rem;font-weight:700}
+.flash .backside{font-size:1.15rem;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);width:100%}
+.flash .hint{position:absolute;bottom:10px;font-size:.8rem;color:var(--muted)}
+.counter{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;margin:8px 2px}
+.opts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.toggle{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.88rem}
+.toggle.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+/* volgorde */
+.seq{display:flex;flex-direction:column;gap:8px;counter-reset:n;margin-bottom:14px;min-height:60px;padding:10px;border:2px solid var(--line);border-radius:14px;background:var(--surface)}
+.seq .card-chip{display:flex;gap:10px;align-items:center;width:100%}
+.seq .card-chip::before{counter-increment:n;content:counter(n);flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent-bg);color:var(--accent);font-weight:700;display:grid;place-items:center;font-size:.85rem}
+.seq .card-chip.right{background:var(--good-bg);border-color:var(--good)}
+.seq .card-chip.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.yr{margin-left:auto;font-weight:700;color:var(--muted);font-size:.85rem}
+.empty{color:var(--muted);font-size:.9rem;padding:6px}
+/* verbinden */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match .side{display:flex;flex-direction:column;gap:8px}
+.match .card-chip{width:100%;min-height:52px}
+.match .card-chip.done{background:var(--good-bg);border-color:transparent;box-shadow:none;color:var(--good);cursor:default}
+/* meerkeuze */
+.q{background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:20px}
+.q .vraag{font-size:1.15rem;font-weight:650;margin-bottom:14px}
+.ans{display:flex;flex-direction:column;gap:8px}
+.ans button{text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:11px 14px}
+.ans button.right{border-color:var(--good);background:var(--good-bg)}
+.ans button.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.ans button.picked{border-color:var(--accent);background:var(--accent-bg)}
+.uitleg{margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--warn-bg);font-size:.95rem}
+.bar-prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:4px 0 14px}
+.bar-prog i{display:block;height:100%;background:var(--accent);border-radius:6px}
+/* gatentekst */
+.gtext{background:var(--surface);border-radius:16px;box-shadow:var(--shadow);padding:18px;line-height:2.3;font-size:1.05rem}
+.gap{display:inline-block;min-width:96px;border:none;border-bottom:2px solid var(--muted);background:var(--accent-bg);border-radius:6px 6px 0 0;padding:0 8px;line-height:1.7;margin:0 2px;color:var(--ink)}
+.gap.sel{outline:3px solid var(--accent)}
+.gap.right{background:var(--good-bg);border-color:var(--good)}
+.gap.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.bank .card-chip.used{opacity:.3;cursor:default}
+/* resultaat */
+.result{text-align:center;padding:10px 0}
+.score{font-size:3.4rem;font-weight:800;margin:6px 0}
+.score.ok{color:var(--good)} .score.mid{color:var(--warn)} .score.low{color:var(--bad)}
+.review{text-align:left;margin-top:18px;display:flex;flex-direction:column;gap:8px}
+.review div{background:var(--surface);border-left:4px solid var(--bad);border-radius:10px;padding:10px 12px;font-size:.93rem}
+.review b{color:var(--good)}
+footer{margin-top:34px;color:var(--muted);font-size:.85rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer button{background:none;border:none;color:var(--muted);text-decoration:underline;padding:0}
+footer .links{display:flex;gap:16px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:6px;margin:14px 0 4px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:5px}
+.seg button{border:0;background:none;border-radius:10px;padding:7px 4px;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.15}
+.seg button b{font-size:1rem}
+.seg button small{font-size:.68rem;color:var(--muted);text-align:center}
+.seg button.on{background:var(--accent);color:var(--accent-ink)}
+.seg button.on small{color:var(--accent-ink);opacity:.85}
+.hchap{margin:16px 0 2px;font-size:.95rem;color:var(--accent)}
+.tlist .hchap:first-child{margin-top:0}
+/* overzicht */
+.box{background:var(--surface);border-radius:16px;box-shadow:var(--shadow);padding:14px 16px;margin-bottom:14px}
+.box h2{margin:0 0 10px}
+.ktiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ktile{background:var(--bg);border-radius:12px;padding:10px;min-width:0}
+.ktile .k{font-size:.8rem;color:var(--muted)}
+.ktile .v{font-size:1.15rem;font-weight:700;white-space:nowrap}
+.ktile .s{font-size:.75rem;color:var(--muted)}
+.read{font-size:.9rem;min-height:1.4em;margin:14px 0 6px}
+.plot{position:relative;padding-top:16px}
+.ytop{position:absolute;right:0;top:0;font-size:.7rem;color:var(--muted)}
+.bars{display:flex;align-items:flex-end;gap:3px;height:110px;border-bottom:1px solid var(--line);border-top:1px dashed var(--line)}
+.bars .b{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;background:none;border:0;padding:0}
+.bars .b i{display:block;width:100%;max-width:20px;background:var(--accent);opacity:.7;border-radius:4px 4px 0 0}
+.bars .b.zero i{background:var(--line);opacity:1}
+.bars .b.sel i{opacity:1}
+.days{display:flex;gap:3px;margin-top:4px}
+.days span{flex:1;text-align:center;font-size:.7rem;color:var(--muted)}
+.days .today{color:var(--ink);font-weight:700}
+.note{font-size:.82rem;color:var(--muted);margin:10px 0 0}
+.note.center{text-align:center}
+.tlist,.rlist,.hard{list-style:none;margin:0;padding:0}
+.tlist li,.rlist li,.hard li{padding:10px 0;border-top:1px solid var(--line)}
+.tlist li:first-child,.rlist li:first-child,.hard li:first-child{border-top:0}
+.t1,.r1{display:flex;justify-content:space-between;gap:10px}
+.r1 span{color:var(--muted);font-size:.88rem;white-space:nowrap}
+.r2{font-size:.9rem;color:var(--muted)}
+.r3{margin-top:3px}
+.t2{font-size:.88rem;color:var(--muted);margin-top:4px}
+.track{height:7px;background:var(--line);border-radius:7px;overflow:hidden;margin-top:6px}
+.track i{display:block;height:100%;background:var(--good);border-radius:7px}
+.hard li{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.hl{display:block;font-size:.93rem}
+.hj{display:block;font-size:.88rem;color:var(--good);font-weight:600}
+.x{flex:none;text-align:right;font-weight:700;color:var(--bad);font-size:.9rem}
+.x small{display:block;color:var(--muted);font-weight:500;font-size:.75rem}
+@media (max-width:480px){
+  h1{font-size:1.25rem}
+  .match{gap:6px}.match .card-chip{font-size:.86rem;padding:8px}
+  .flash .front{font-size:1.35rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* =====================================================================
+   INHOUD – per hoofdstuk één object. Nieuwe hoofdstukken: voeg een
+   object toe aan HOOFDSTUKKEN met dezelfde velden.
+   les: "l1" / "l2" / "l3" = één les, "mix" = over het hele hoofdstuk
+   ===================================================================== */
+const HOOFDSTUKKEN = [
+{
+id:"n1",
+titel:"N1 – Deel 1 (H1 H2 H3 H7)",
+lessen:[
+  {id:"l1", kort:"H1 · Doelgericht communiceren"},
+  {id:"l2", kort:"H2 · Standpunt en argument"},
+  {id:"l3", kort:"H3 · De kern van teksten"},
+  {id:"l4", kort:"H7 · Taallab"}
+],
+kaarten:[
+ ["l1","begrip","onderwerp","waar de tekst over gaat; meestal één of enkele woorden"],
+ ["l1","begrip","hoofdgedachte","wat de schrijver de lezer duidelijk wil maken; één zin"],
+ ["l1","begrip","globale inhoud","in algemene woorden waarover de tekst gaat"],
+ ["l1","begrip","informatieve tekst","om informatie te geven (bv. krantenartikel, weerbericht)"],
+ ["l1","begrip","persuasieve tekst","om te overtuigen of te beïnvloeden (bv. reclameblad)"],
+ ["l1","begrip","opiniërende tekst","om je mening te geven (bv. recensie, opinietekst)"],
+ ["l1","begrip","prescriptieve tekst","om instructies te geven (bv. spelregels, handleiding)"],
+ ["l1","begrip","narratieve tekst","om een verhaal te vertellen (bv. anekdote, mop)"],
+ ["l1","begrip","argumentatieve tekst","om argumenten te geven voor een standpunt (bv. betoog, pleidooi)"],
+ ["l1","begrip","nevendoel","een extra doel waarmee de zender zijn hoofddoel helpt bereiken"],
+ ["l1","begrip","doelgerichte communicatie","je boodschap komt over zoals jij ze bedoeld hebt"],
+ ["l2","begrip","standpunt","een gefundeerde mening over een onderwerp"],
+ ["l2","begrip","argument","ondersteunt het standpunt om iemand te overtuigen"],
+ ["l2","begrip","stelling","standpunt ➜ argument (want, immers, omdat, namelijk, aangezien, doordat)"],
+ ["l2","begrip","conclusie","argument ➜ standpunt (dus, daarom, bijgevolg, vandaar)"],
+ ["l3","begrip","leesstrategie","de manier waarop je een tekst leest; hangt af van je leesdoel"],
+ ["l3","begrip","oriënterend lezen","titel, tussentitels, illustraties, bron en inleiding bekijken ➜ het onderwerp"],
+ ["l3","begrip","globaal lezen","inleiding, slot en eerste en laatste zin van elke alinea ➜ de hoofdpunten"],
+ ["l3","begrip","intensief lezen","de tekst grondig lezen ➜ de hoofdgedachte"],
+ ["l3","begrip","kritisch lezen","een eigen oordeel vormen: feiten of meningen, kan ik het geloven?"],
+ ["l3","begrip","zoekend lezen","de tekst scannen om snel iets terug te vinden"],
+ ["l3","begrip","genietend lezen","lezen voor je plezier"],
+ ["l3","begrip","hoofdpunt","een deelonderwerp; elke alinea behandelt er één"],
+ ["l3","begrip","topische vragen","wie, wat, waar, wanneer, waarom, hoe"],
+ ["l4","begrip","persoonsvorm (PV)","de vervoegde vorm van het werkwoord; vooraan in een ja-neevraag"],
+ ["l4","begrip","onderwerp (van een zin)","verandert mee als je het getal van de PV verandert"],
+ ["l4","begrip","imperatief","bevelende vorm zonder onderwerp; je schrijft de stam"],
+ ["l4","begrip","stam","het werkwoord zonder -en (spelen ➜ speel)"],
+ ["l4","begrip","de aanleiding","de reden"],
+ ["l4","begrip","de impact","de invloed"],
+ ["l4","begrip","de uiteenzetting","de uitleg"],
+ ["l4","begrip","de vergelijking","de bepaling van overeenkomsten en verschillen"],
+ ["l4","begrip","corrigeren","verbeteren"],
+ ["l4","begrip","beknopt","bondig"],
+ ["l4","begrip","vervolledigen","aanvullen"],
+ ["l4","begrip","kritisch","oordelend"],
+ ["l4","begrip","synchroon","gelijktijdig"],
+ ["l4","begrip","de bewering","‘De bewering van de dader werd ontkracht door de rechter.’"],
+ ["l4","begrip","toelichten","‘Kun je even toelichten waarom je dat antwoord hebt aangeduid?’"],
+ ["l4","begrip","beoordelen","‘Je wordt beoordeeld op standaardtaal, volume en intonatie.’"],
+ ["l4","begrip","formuleren","‘Laat ik het anders formuleren: …’"],
+ ["l4","begrip","nastreven","‘Ik streef 75 % na op mijn rapport.’"],
+ ["l4","begrip","verifiëren","‘Heb je geverifieerd of je je identiteitskaart bij je hebt?’"]
+],
+sorteer:[
+ {id:"n1-s-l1-soort1",les:"l1",titel:"Welke tekstsoort? (1)",opdracht:"Bij welke tekstsoort hoort het teksttype?",
+  kolommen:["Informatief","Persuasief","Opiniërend"],
+  items:[["Krantenartikel",0],["Vergaderverslag",0],["Weerbericht",0],["Reclameblad",1],["Promotiebrief",1],["Recensie",2],["Opinietekst",2]]},
+ {id:"n1-s-l1-soort2",les:"l1",titel:"Welke tekstsoort? (2)",opdracht:"Bij welke tekstsoort hoort het teksttype?",
+  kolommen:["Prescriptief","Narratief","Argumentatief"],
+  items:[["Spelregels",0],["Handleiding",0],["Anekdote",1],["Mop",1],["Pleidooi",2],["Betoog",2]]},
+ {id:"n1-s-l1-feit",les:"l1",titel:"Feit of mening?",opdracht:"In een informatieve tekst staan enkel feiten. Is het een feit of een mening?",
+  kolommen:["Feit","Mening"],
+  items:[["Jongeren vanaf 13 jaar zouden 8 à 10 uur moeten slapen.",0],["De studie werd gedaan bij 11 000 Vlaamse jongeren.",0],["De yurt is goed uitgerust met bedden en een houtkachel.",0],["Slapen in een yurt is bijzonder: knus en dicht bij de natuur.",1],["Wij hebben echt genoten!",1],["Ik vind dat onze kust er best mag wezen.",1]]},
+ {id:"n1-s-l2-sa",les:"l2",titel:"Standpunt of argument?",opdracht:"Waaraan herken je een standpunt en waaraan een argument?",
+  kolommen:["Standpunt","Argument"],
+  items:[["Ik ben van mening …",0],["Volgens mij …",0],["Mijn standpunt is …",0],["Ik ben er zeker van dat …",0],["… omdat …",1],["… want …",1],["… aangezien …",1]]},
+ {id:"n1-s-l2-sc",les:"l2",titel:"Stelling of conclusie?",opdracht:"Komt het standpunt eerst (stelling) of het argument eerst (conclusie)?",
+  kolommen:["Stelling","Conclusie"],
+  items:[["Ik vind mijn familie heel belangrijk, want er komen momenten dat je ze nodig hebt.",0],["Er moet meer ingezet worden op gezonde slaap, want dat komt onze jongeren ten goede.",0],["Aan de Belgische kust is er altijd wat te beleven, want er zijn prachtige winkelstraten.",0],["Het is onzin wat deze man beweert, want er komen heel veel Nederlanders naar de Vlaamse kust.",0],["Veel mensen blijven sluikstorten, daarom vind ik dat afvalophaling gratis zou moeten zijn.",1],["Meisjes vallen moeilijker in slaap. Daarom slapen meisjes slechter dan jongens.",1],["Iedereen zoekt iets anders, daarom is het net verrijkend dat de kustlijnen zo verschillend zijn.",1]]},
+ {id:"n1-s-l2-sw",les:"l2",titel:"Signaalwoorden",opdracht:"Hoort het signaalwoord bij een stelling of bij een conclusie?",
+  kolommen:["Stelling (standpunt eerst)","Conclusie (argument eerst)"],
+  items:[["want",0],["immers",0],["omdat",0],["namelijk",0],["aangezien",0],["doordat",0],["dus",1],["daarom",1],["bijgevolg",1],["vandaar",1]]},
+ {id:"n1-s-l4-pv",les:"l4",titel:"Stam of stam + t?",opdracht:"Welke vorm is juist? (zinnen uit de screening van H7)",
+  kolommen:["Stam (zonder t)","Stam + t / dt"],
+  items:[["Met dat lange haar schud__ je vaak met je hoofd.",0],["Als ik bij mijn oom ben, laad__ ik de tractor in.",0],["Bevrijd__ die arme hond uit het asiel!",0],["Vermeld__ in je sollicitatiebrief ook je werkervaring!",0],["Het vliegtuig land__ twee uur later dan verwacht.",1],["Pas op voor de pan, je verbrand__ je nog.",1],["De geduldige jager bespied__ zijn prooi.",1],["Hij struikelt weer. Dat gebeur__ vaker.",1],["Die vedette beantwoord__ alle brieven persoonlijk.",1]]}
+],
+volgorde:[
+ {id:"n1-v-spelling",les:"l4",titel:"Werkwoorden spellen: het stappenplan",opdracht:"Zet de stappen van de spellingskaart in de juiste volgorde.",
+  items:["In welke categorie zit je? (tegenwoordig, verleden, voltooid deelwoord, imperatief)","Pas de regel toe","Ga de valkuilen na"]},
+ {id:"n1-v-affiche",les:"l1",titel:"Een affiche maken",opdracht:"Zet de stappen van de schrijfopdracht in de juiste volgorde.",
+  items:["Oriënteer je: bedoeling, onderwerp, doelpubliek, formele of informele taal","Maak keuzes: hoe trek je de aandacht, wat wil je bereiken?","Bedenk een slogan en kernwoorden","Zoek illustraties die bij het doelpubliek passen","Lay-out de affiche","Beoordeel je affiche met de evaluatiefiche"]},
+ {id:"n1-v-pv",les:"l4",titel:"PV en onderwerp vinden",opdracht:"Zet de stappen in de juiste volgorde.",
+  items:["Maak van de zin een ja-neevraag","De PV staat nu vooraan","Verander het getal van de PV (enkelvoud ⇄ meervoud)","Wat mee verandert, is het onderwerp"]}
+],
+verbind:[
+ {id:"n1-c-l1-doel",les:"l1",titel:"Tekstsoort en tekstdoel",opdracht:"Verbind de tekstsoort met het tekstdoel.",
+  paren:[["informatief","informatie geven"],["persuasief","overtuigen of beïnvloeden"],["opiniërend","je mening geven"],["prescriptief","instructies geven"],["narratief","een verhaal vertellen"],["argumentatief","argumenten geven voor een standpunt"]]},
+ {id:"n1-c-l3-lees",les:"l3",titel:"Leesstrategieën",opdracht:"Verbind de leesstrategie met wat je doet.",
+  paren:[["oriënterend","titel, illustraties, inleiding bekijken"],["globaal","eerste en laatste zin van elke alinea"],["intensief","grondig lezen, de hoofdgedachte"],["kritisch","feit of mening, kan ik het geloven?"],["zoekend","scannen om iets terug te vinden"],["genietend","lezen voor je plezier"]]},
+ {id:"n1-c-l3-woord",les:"l3",titel:"Woorden uit de context",opdracht:"Verbind het woord met de betekenis (uit de oefeningen van H2 en H3).",
+  paren:[["exuberant","overdadig"],["frappant","opvallend"],["frequenter","vaker"],["een patent","het recht om als enige een product te maken of te verkopen"]]},
+ {id:"n1-c-l4-st1",les:"l4",titel:"Schooltaal (1)",opdracht:"Verbind het schooltaalwoord met de betekenis.",
+  paren:[["de aanleiding","de reden"],["de impact","de invloed"],["de uiteenzetting","de uitleg"],["de vergelijking","overeenkomsten en verschillen bepalen"],["corrigeren","verbeteren"],["beknopt","bondig"],["vervolledigen","aanvullen"]]},
+ {id:"n1-c-l4-st2",les:"l4",titel:"Schooltaal (2)",opdracht:"Welk schooltaalwoord past in de zin?",
+  paren:[["kritisch","Ze miste een … (oordelende) kijk op de bron."],["synchroon","Ze riepen … (gelijktijdig) dat ze niet gestudeerd hadden."],["de bewering","De … van de dader werd ontkracht door de rechter."],["toelichten","Kun je even … waarom je dat antwoord koos?"],["formuleren","Laat ik het anders …"],["nastreven","Ik … 75 % … op mijn rapport."],["verifiëren","Heb je … of je je identiteitskaart bij je hebt?"]]}
+],
+mc:[
+ ["l1","Wat is het verschil tussen het onderwerp en de hoofdgedachte?",["Het onderwerp is één of enkele woorden, de hoofdgedachte is één zin","Er is geen verschil","Het onderwerp is een zin, de hoofdgedachte één woord","De hoofdgedachte staat altijd in de titel"],0,"De hoofdgedachte = wat de schrijver duidelijk wil maken."],
+ ["l1","Een reclameblad is een …",["persuasieve tekst","informatieve tekst","narratieve tekst","prescriptieve tekst"],0,"Persuasief = overtuigen of beïnvloeden."],
+ ["l1","Een handleiding is een …",["prescriptieve tekst","opiniërende tekst","narratieve tekst","argumentatieve tekst"],0,"Prescriptief = instructies geven."],
+ ["l1","Een recensie is een …",["opiniërende tekst","informatieve tekst","prescriptieve tekst","narratieve tekst"],0,"Opiniërend = je mening geven."],
+ ["l1","Een reclamespot informeert ook over de prijs van het product. Wat is dat?",["Een nevendoel","Het hoofddoel","De doelgroep","De hoofdgedachte"],0,"Het hoofddoel is dat je het product koopt."],
+ ["l1","Waaraan herken je vaak voor welke doelgroep een tekst bedoeld is?",["Aan het taalgebruik en de afbeeldingen","Aan het aantal bladzijden","Aan de datum","Aan de titel alleen"],0,"Tip uit de Leerhulp."],
+ ["l1","Een informatieve tekst bevat ook meningen.",["Waar","Niet waar"],1,"In een informatieve tekst staan enkel feiten."],
+ ["l1","De skatewebsite lijkt tips te geven, maar aan het einde verwijst ze naar de online skateshop. Wat is het belangrijke extra doel?",["Je iets laten kopen (beïnvloeden)","Een verhaal vertellen","Je mening geven","Informatie over skaten geven"],0,"Kijk ook naar het einde van een tekst om het doel te vinden."],
+ ["l2","Wat is een standpunt?",["Een gefundeerde mening over een onderwerp","Een bewezen feit","Een vraag","Een signaalwoord"],0,"Een argument ondersteunt het standpunt."],
+ ["l2","‘Ik vind mijn familie belangrijk, want ik heb ze soms nodig.’ Is dit een stelling of een conclusie?",["Stelling","Conclusie"],0,"Standpunt eerst, dan het argument (want)."],
+ ["l2","Welk signaalwoord leidt een conclusie in?",["daarom","want","omdat","aangezien"],0,"Ook dus, bijgevolg en vandaar."],
+ ["l2","Welk signaalwoord leidt een argument in?",["want","daarom","dus","vandaar"],0,"Ook omdat en aangezien."],
+ ["l2","Wat moet je altijd doen als je je mening geeft?",["Een of meer argumenten geven","Alleen je standpunt zeggen","Een vraag stellen","Een verhaal vertellen"],0,"Zo maak je je mening sterker."],
+ ["l3","Je wilt in 10 seconden weten waarover een tekst gaat. Welke leesstrategie gebruik je?",["Oriënterend lezen","Intensief lezen","Kritisch lezen","Genietend lezen"],0,"Je bekijkt titel, tussentitels, illustraties en bron."],
+ ["l3","Je leest de eerste en laatste zin van elke alinea. Welke leesstrategie is dat?",["Globaal lezen","Zoekend lezen","Kritisch lezen","Oriënterend lezen"],0,"Zo vind je de hoofdpunten."],
+ ["l3","Je zoekt snel het antwoord op één vraag in een tekst. Welke leesstrategie?",["Zoekend lezen","Intensief lezen","Genietend lezen","Globaal lezen"],0,"Je scant de tekst."],
+ ["l3","Bij welke leesstrategie onderscheid je feiten en meningen?",["Kritisch lezen","Oriënterend lezen","Zoekend lezen","Genietend lezen"],0,"Je vormt een eigen oordeel."],
+ ["l3","Wat is een hoofdpunt?",["Een deelonderwerp; elke alinea behandelt er één","De titel","De laatste zin van de tekst","Een moeilijk woord"],0,"Bv. de toelatingsproeven in een tekst over astronauten."],
+ ["l3","Welke topische vraag begint niet met een w?",["Hoe","Wie","Waarom","Wanneer"],0,"Wie, wat, waar, wanneer, waarom én hoe."],
+ ["l3","Hoe achterhaal je best de betekenis van een onbekend woord?",["Lees de zinnen rond het woord en bedenk een synoniem","Sla het woord gewoon over","Lees alleen de titel","Kijk naar het aantal letters"],0,"Gebruik de context; anders woordenboek of woordbouw."],
+ ["l4","Pas op voor de pan, je … je nog. (verbranden)",["verbrandt","verbrand","verbrant"],0,"Je staat vóór de PV: stam + t."],
+ ["l4","Met dat lange haar … je vaak met je hoofd. (schudden)",["schud","schudt","schut"],0,"Inversie: jij/je achter de PV ➜ stam."],
+ ["l4","… je mama de soep met peper en zout? (kruiden)",["Kruidt","Kruid","Kruit"],0,"Het onderwerp is ‘je mama’ (hij-vorm): stam + t."],
+ ["l4","… die arme hond uit het asiel! (bevrijden)",["Bevrijd","Bevrijdt","Bevrijt"],0,"Imperatief = stam."],
+ ["l4","Hij struikelt weer. Dat … vaker. (gebeuren)",["gebeurt","gebeurd","gebeur"],0,"Tegenwoordige tijd, hij-vorm: stam + t."],
+ ["l4","Ze … altijd meteen haar rekeningen. (betalen)",["betaalt","betaald","betaal"],0,"Ze = zij (enkelvoud) ➜ stam + t."],
+ ["l4","Wat is de persoonsvorm in: ‘Met haar grootouders spendeert Elif veel tijd.’?",["spendeert","Elif","tijd","grootouders"],0,"Ja-neevraag: Spendeert Elif veel tijd met haar grootouders?"],
+ ["l4","Wat is het onderwerp in: ‘Dat felle geluid haalde hem uit zijn concentratie.’?",["Dat felle geluid","hem","zijn concentratie","haalde"],0,"Maak er meervoud van: Die felle geluiden haalden … ➜ het onderwerp verandert mee."],
+ ["l4","Wat is het onderwerp in: ‘Wie daarover zeurt, wordt gestraft.’?",["Wie daarover zeurt","gestraft","wordt","daarover"],0,"Het onderwerp kan ook een zin zijn."]
+],
+gaten:[
+ {id:"n1-g-l2",les:"l2",titel:"Standpunt en argument",
+  tekst:"Een {standpunt} is een gefundeerde mening. Een {argument} ondersteunt dat standpunt. Komt het standpunt eerst, dan spreek je van een {stelling}: je gebruikt dan bv. het signaalwoord {want}. Komt het argument eerst, dan is het een {conclusie}, met signaalwoorden zoals {daarom} of dus.",
+  extra:["hoofdgedachte","onderwerp","omdat"]},
+ {id:"n1-g-l3",les:"l3",titel:"Leesstrategieën",
+  tekst:"Om het onderwerp snel te ontdekken, lees je {oriënterend}. Om de hoofdpunten te vinden, lees je {globaal}: de eerste en laatste zin van elke {alinea}. Wil je de hoofdgedachte begrijpen, dan lees je {intensief}. Als je een eigen oordeel vormt, lees je {kritisch}. Iets snel terugvinden doe je door {zoekend} te lezen.",
+  extra:["genietend","stelling","narratief"]},
+ {id:"n1-g-l4",les:"l4",titel:"Spelling tegenwoordige tijd",
+  tekst:"Het vliegtuig {landt} twee uur later. Ik {laad} de tractor mee in. {Vermeld} ook je werkervaring! Pas op, je {verbrandt} je nog. Met dat lange haar {schud} je vaak met je hoofd. De jager {bespiedt} zijn prooi.",
+  extra:["land","laadt","verbrand"]}
+]
+}
+,
+{
+id:"n2",
+titel:"N2 – Deel 2 (H8 H10 H12 H14)",
+lessen:[
+  {id:"l1", kort:"H8 · Objectief en subjectief"},
+  {id:"l2", kort:"H10 · De samengestelde zin"},
+  {id:"l3", kort:"H12 · Het personage"},
+  {id:"l4", kort:"H14 · Taallab"}
+],
+kaarten:[
+ ["l1","begrip","objectief taalgebruik","neutraal, gebaseerd op feiten, zonder oordeel, letterlijk"],
+ ["l1","begrip","subjectief taalgebruik","gebaseerd op een mening of gevoel; voor iedereen anders"],
+ ["l1","begrip","denotatie","de concrete, objectieve betekenis van een woord"],
+ ["l1","begrip","connotatie","de gevoelswaarde van een woord: positief, neutraal of negatief"],
+ ["l1","begrip","hyperbool","een overdrijving (bv. Ik schrok me dood.)"],
+ ["l1","begrip","understatement","iets zwakker uitdrukken dan het is (bv. ‘een paar foutjes’ bij een onvoldoende)"],
+ ["l1","begrip","ironie","iets anders zeggen dan je bedoelt (bv. ‘Amai, mooi weertje!’ bij regen)"],
+ ["l1","begrip","eufemisme","een verzachtende uitdrukking (bv. heengegaan i.p.v. gestorven)"],
+ ["l1","begrip","dysfemisme","een woord dat iets erger maakt, vaak om te kwetsen (bv. vleeskeuring)"],
+ ["l1","begrip","synoniemen","woorden met ongeveer dezelfde betekenis"],
+ ["l1","begrip","homoniemen","woorden die er hetzelfde uitzien en hetzelfde klinken (bv. pens)"],
+ ["l1","begrip","antoniemen","woorden met een min of meer tegengestelde betekenis"],
+ ["l2","begrip","enkelvoudige zin","een zin met één persoonsvorm"],
+ ["l2","begrip","samengestelde zin","een zin met twee of meer persoonsvormen"],
+ ["l2","begrip","nevenschikking","gelijkwaardige zinnen verbonden met en, of, maar, want, dus of een komma"],
+ ["l2","begrip","onderschikking","hoofdzin + bijzin, verbonden met een onderschikkend voegwoord of betrekkelijk voornaamwoord"],
+ ["l2","begrip","bijzin","ondergeschikte zin, deel van de hoofdzin; vaak door één woord te vervangen"],
+ ["l2","begrip","nevenschikkende voegwoorden","en, of, maar, want, dus"],
+ ["l2","begrip","onderschikkende voegwoorden","als, dat, omdat, terwijl, wanneer …"],
+ ["l2","begrip","betrekkelijk voornaamwoord","die, dat … (leidt een bijzin in die iets zegt over een woord)"],
+ ["l3","begrip","protagonist","het hoofdpersonage; rond hem of haar draait het hele verhaal"],
+ ["l3","begrip","antagonist","de tegenspeler die het de protagonist moeilijk maakt; vaak aanleiding tot de crisis"],
+ ["l3","begrip","nevenfiguren","helpers of tegenstanders van het hoofdpersonage; je weet minder over hen"],
+ ["l3","begrip","figuranten","personages die kleur geven aan de achtergrond"],
+ ["l3","begrip","vol karakter","lijkt op een echt mens met verschillende karaktertrekken; maakt een evolutie door"],
+ ["l3","begrip","vlak karakter","stereotiep: één opvallende eigenschap, reageert steeds hetzelfde"],
+ ["l3","begrip","typecasting","een acteur wordt steeds in hetzelfde type rol gecast"],
+ ["l4","begrip","OVT van een zwak werkwoord","stam + te(n) of stam + de(n)"],
+ ["l4","begrip","'t SoFTKeTCHuP","eindigt de stam op een van die medeklinkers ➜ -te(n), anders -de(n)"],
+ ["l4","begrip","voltooid deelwoord (zwak)","(ge) + stam + t of d; twijfel ➜ kijk naar de OVT"],
+ ["l4","begrip","naamwoordelijk gezegde (NWG)","zegt wat het onderwerp is of wordt; koppelwerkwoord + naamwoordelijk deel"],
+ ["l4","begrip","werkwoordelijk gezegde (WWG)","zegt wat het onderwerp doet; alle werkwoorden, zelfstandig hoofdwerkwoord"],
+ ["l4","begrip","koppelwerkwoorden","Z WoBBeLS: zijn, worden, blijven, blijken, lijken, schijnen"],
+ ["l4","begrip","afleiden","(oefening: ‘uit een grafiek opmaken’)"],
+ ["l4","begrip","onderbouwen","(oefening: ‘zijn beweringen staven met bewijzen’)"],
+ ["l4","begrip","vermijden","(oefening: ‘discussies ontwijken’)"],
+ ["l4","begrip","wijzen op","(oefening: ‘iemand attenderen op spelfouten’)"],
+ ["l4","begrip","aanhalen","(oefening: ‘redenen aanvoeren’)"],
+ ["l4","begrip","aansporen","(oefening: ‘oma zette me aan om te oefenen’)"],
+ ["l4","begrip","aantonen","(oefening: ‘bewijzen dat je een geldige reden had’)"],
+ ["l4","begrip","aankaarten","(oefening: ‘mama sneed het onderwerp aan’)"],
+ ["l4","begrip","analyseren","(oefening: ‘het plannetje bestuderen’)"],
+ ["l4","begrip","baseren op","(oefening: ‘gestoeld op wetenschappelijke inzichten’)"]
+],
+sorteer:[
+ {id:"n2-s-l1-objsubj",les:"l1",titel:"Objectief of subjectief?",opdracht:"Is de uitspraak objectief of subjectief?",
+  kolommen:["Objectief","Subjectief"],
+  items:[["Sneeuw op komst.",0],["De yurt heeft bedden en een houtkachel.",0],["Jongeren vanaf 13 jaar zouden 8 à 10 uur moeten slapen.",0],["De studie werd gedaan bij 11 000 Vlaamse jongeren.",0],["Joepie, sneeuw!!",1],["Oh nee, sneeuw!!",1],["Wij hebben echt genoten!",1]]},
+ {id:"n2-s-l1-conno",les:"l1",titel:"Positief, neutraal of negatief?",opdracht:"Welke connotatie (gevoelswaarde) heeft het woord? (woordreeksen uit het werkboek en de lesdia’s)",
+  kolommen:["Positief","Neutraal","Negatief"],
+  items:[["ordehandhaver",0],["diner",0],["dame",0],["durfal",0],["agent",1],["eten",1],["vrouw",1],["buik",1],["flik",2],["vreten",2],["heks",2],["pens",2],["adrenalinejunk",2]]},
+ {id:"n2-s-l1-stijl",les:"l1",titel:"Welk stijlmiddel?",opdracht:"Hyperbool, understatement, eufemisme of dysfemisme?",
+  kolommen:["Hyperbool","Understatement","Eufemisme","Dysfemisme"],
+  items:[["Ik schrok me dood.",0],["Sergio sloot zich 25 jaar op in de keuken.",0],["Ik heb een onvoldoende, dus ik zal wel een paar foutjes gemaakt hebben.",1],["Het was toch een beetje zenuwslopend (terwijl het héél spannend was).",1],["spaarzaam met geld omspringen (i.p.v. gierig)",2],["Egbert is heengegaan.",2],["vleeskeuring (i.p.v. missverkiezing)",3],["Ella, stop toch met janken!",3],["Die kwakzalver kan amper een diagnose stellen.",3]]},
+ {id:"n2-s-l2-zin",les:"l2",titel:"Enkelvoudig, nevenschikking of onderschikking?",opdracht:"Wat voor zin is het? (zinnen uit het werkboek en de klasoefening)",
+  kolommen:["Enkelvoudig","Nevenschikking","Onderschikking"],
+  items:[["Saaie momenten zul je niet meer beleven.",0],["Elizabet is geboren in Varna, een plek in Bulgarije.",0],["Mijn zus is altijd vrolijk.",0],["Je kunt door het aanbod bladeren of je kunt je favoriete titels opzoeken.",1],["Daarna hoef je niets te doen, want je lidmaatschap wordt automatisch verlengd.",1],["Nour eet graag kapsalon en het lievelingseten van Khadidja is lasagne.",1],["Elk gezinslid bekijkt series en films die hij leuk vindt.",2],["Je kunt eenvoudig online opzeggen, omdat wij efficiëntie erg belangrijk vinden.",2],["Mijn zus is altijd vrolijk wanneer het weekend begint.",2],["Mus, die graag tekent, heeft artistieke expressie als lievelingsvak.",2]]},
+ {id:"n2-s-l2-voeg",les:"l2",titel:"Welk soort verbindingswoord?",opdracht:"Is het een nevenschikkend voegwoord, een onderschikkend voegwoord of een betrekkelijk voornaamwoord?",
+  kolommen:["Nevenschikkend","Onderschikkend","Betrekkelijk vnw."],
+  items:[["en",0],["of",0],["maar",0],["want",0],["dus",0],["als",1],["omdat",1],["terwijl",1],["wanneer",1],["die",2]]},
+ {id:"n2-s-l3-rol",les:"l3",titel:"Welke rol?",opdracht:"Bij welke rol hoort de beschrijving?",
+  kolommen:["Protagonist","Antagonist","Nevenfiguur","Figurant"],
+  items:[["Het hoofdpersonage",0],["Rond hem draait het hele gebeuren",0],["De tegenspeler",1],["Vaak de directe aanleiding voor een crisis",1],["Finto, de latere tegenstander van Sal",1],["Helper van het hoofdpersonage",2],["Sam, de helper van de hoofdpersoon",2],["Geeft kleur aan de achtergrond",3],["Finto’s moeder, niet belangrijk voor de verhaallijn",3]]},
+ {id:"n2-s-l3-volvlak",les:"l3",titel:"Vol of vlak karakter?",opdracht:"Hoort het bij een vol of een vlak karakter?",
+  kolommen:["Vol karakter","Vlak karakter"],
+  items:[["Lijkt op een echt mens",0],["Heeft verschillende karaktertrekken",0],["Maakt een evolutie door",0],["Vooral in boeken waar het om mensen gaat",0],["Stereotiep: vast en onveranderlijk",1],["Eén opvallende eigenschap",1],["Reageert steeds op dezelfde manier",1],["Stripfiguren en personages in reclamespots",1]]},
+ {id:"n2-s-l4-gezegde",les:"l4",titel:"NWG of WWG?",opdracht:"Bevat de zin een naamwoordelijk of een werkwoordelijk gezegde? (zinnen uit H14)",
+  kolommen:["Naamwoordelijk (NWG)","Werkwoordelijk (WWG)"],
+  items:[["Vorige maand is mijn zus 6 jaar geworden.",0],["Later word ik dokter.",0],["Dat verhaal blijkt vals.",0],["Die jongen schijnt gevoelig te zijn.",0],["Mijn neef lijkt in de war door mijn reactie.",0],["Door zijn kapsel is hij beroemd geworden.",0],["Loena zat de hele tijd kauwgom te eten.",1],["Benjamin is de keuken aan het poetsen.",1],["Gisteren is die zakenman op reis vertrokken.",1],["De brandweermannen zullen het vuur blussen.",1],["De politie had het al altijd geweten.",1]]},
+ {id:"n2-s-l4-ovtvd",les:"l4",titel:"PV verleden tijd of voltooid deelwoord?",opdracht:"Is het juiste werkwoord in de zin een PV in de verleden tijd of een voltooid deelwoord? (H14)",
+  kolommen:["PV verleden tijd","Voltooid deelwoord"],
+  items:[["Het vliegtuig (landen) een uur te laat.",0],["Wie (blussen) de brand?",0],["Na de val (bloeden) de voetballer hevig.",0],["Jason (laden) de auto in, maar vergat een koffer.",0],["Waar hebben jullie (overnachten) tijdens de terugreis?",1],["Wie heeft je die roddel (vertellen)?",1],["De zangeres is door een modeontwerpster (kleden).",1],["Die auto heeft veel te laat (remmen)!",1]]}
+],
+volgorde:[
+ {id:"n2-v-conno",les:"l1",titel:"Van positief naar negatief",opdracht:"Zet de woorden van positieve naar negatieve connotatie.",
+  items:["ordehandhaver","agent","flik"]},
+ {id:"n2-v-conno2",les:"l1",titel:"Van positief naar negatief (2)",opdracht:"Zet de woorden van positieve naar negatieve connotatie.",
+  items:["diner","eten","vreten"]},
+ {id:"n2-v-hoofdww",les:"l4",titel:"Het hoofdwerkwoord zoeken",opdracht:"In welke volgorde controleer je? (tip uit H14)",
+  items:["Staat er een voltooid deelwoord? Dan is dat het hoofdwerkwoord","Staan er een PV en een infinitief? Dan is de infinitief het hoofdwerkwoord","Is er enkel een PV? Dan is die het hoofdwerkwoord"]},
+ {id:"n2-v-vd",les:"l4",titel:"Twijfel bij het voltooid deelwoord",opdracht:"Zet de stappen in de juiste volgorde.",
+  items:["Je twijfelt: gevoetbald of gevoetbalt?","Zet het werkwoord in de verleden tijd: wij voetbalden","Hoor je -de(n)? Dan eindigt het VD op -d","Schrijf: gevoetbald"]}
+],
+verbind:[
+ {id:"n2-c-l1-begr",les:"l1",titel:"Begrippen van H8",opdracht:"Verbind het begrip met de uitleg.",
+  paren:[["denotatie","objectieve betekenis"],["connotatie","gevoelswaarde"],["hyperbool","overdrijving"],["understatement","zwakker dan het is"],["ironie","iets anders zeggen dan je bedoelt"],["eufemisme","verzachtende uitdrukking"],["dysfemisme","erger maken, kwetsen"]]},
+ {id:"n2-c-l1-nym",les:"l1",titel:"Synoniemen, homoniemen, antoniemen",opdracht:"Verbind het begrip met de uitleg.",
+  paren:[["synoniemen","ongeveer dezelfde betekenis"],["homoniemen","zien er hetzelfde uit en klinken hetzelfde"],["antoniemen","min of meer tegengestelde betekenis"]]},
+ {id:"n2-c-l2-begr",les:"l2",titel:"De samengestelde zin",opdracht:"Verbind het begrip met de uitleg.",
+  paren:[["enkelvoudige zin","één persoonsvorm"],["samengestelde zin","twee of meer persoonsvormen"],["nevenschikking","gelijkwaardige zinnen"],["onderschikking","hoofdzin + bijzin"],["bijzin","vaak door één woord te vervangen"],["betrekkelijk voornaamwoord","die, dat"]]},
+ {id:"n2-c-l3-begr",les:"l3",titel:"Het personage",opdracht:"Verbind het begrip met de uitleg.",
+  paren:[["protagonist","hoofdpersonage"],["antagonist","tegenspeler"],["nevenfiguren","helpers of tegenstanders"],["figuranten","achtergrond"],["vol karakter","maakt een evolutie door"],["vlak karakter","stereotiep"],["typecasting","steeds hetzelfde type rol"]]},
+ {id:"n2-c-l4-st",les:"l4",titel:"Schooltaal (deel 2)",opdracht:"Verbind het schooltaalwoord met het woord uit de oefenzin dat je ermee vervangt.",
+  paren:[["afleiden","opmaken (uit een grafiek)"],["onderbouwen","staven (met bewijzen)"],["vermijden","ontwijken"],["wijzen op","attenderen op"],["aanhalen","aanvoeren (redenen)"],["aantonen","bewijzen"],["baseren op","stoelen op"]]}
+],
+mc:[
+ ["l1","Wat is objectief taalgebruik?",["Neutraal en gebaseerd op feiten","Gebaseerd op een mening","Altijd negatief","Overdreven"],0,"Subjectief = gebaseerd op een mening of gevoel."],
+ ["l1","Welke woorden zie je vaak in een subjectieve uitspraak?",["Eigenschapswoorden zoals mooi, interessant, vervelend","Jaartallen","Getallen","Namen van steden"],0,"Tip uit de Leerhulp."],
+ ["l1","Wat is de connotatie van een woord?",["De gevoelswaarde","De objectieve betekenis","De uitspraak","Het meervoud"],0,"De denotatie is de objectieve betekenis."],
+ ["l1","Welk woord heeft een negatieve connotatie?",["flik","agent","ordehandhaver"],0,"Woorden met een negatieve connotatie klinken vaak grof of onbeleefd."],
+ ["l1","‘Ik schrok me dood.’ Welk stijlmiddel is dit?",["Hyperbool","Understatement","Eufemisme","Dysfemisme"],0,"Een overdrijving."],
+ ["l1","‘Het was toch een beetje zenuwslopend’, terwijl het heel spannend was. Welk stijlmiddel?",["Understatement","Hyperbool","Dysfemisme","Denotatie"],0,"Iets zwakker uitgedrukt dan het in werkelijkheid is."],
+ ["l1","Hyperbool en understatement zijn allebei vormen van …",["ironie","denotatie","onderschikking","typecasting"],0,"Bij ironie zeg je iets anders dan je bedoelt."],
+ ["l1","‘Egbert is heengegaan.’ Welk stijlmiddel?",["Eufemisme","Dysfemisme","Hyperbool","Understatement"],0,"Een verzachtende uitdrukking voor ‘gestorven’."],
+ ["l1","‘Vleeskeuring’ in plaats van ‘missverkiezing’ is een …",["dysfemisme","eufemisme","understatement","synoniem"],0,"Het maakt iets erger dan het is, om te kwetsen."],
+ ["l1","Dieters grapje ‘zwarte en witte pens’ is gebaseerd op …",["homoniemen","synoniemen","antoniemen"],0,"Pens (buik) en pens (worst) zien er hetzelfde uit en klinken hetzelfde."],
+ ["l1","Met welke stijlmiddelen kun je een tekst aantrekkelijker maken volgens de Leerhulp?",["Understatements en eufemismen","Dysfemismen","Alleen hyperbolen","Grove woorden"],0,"Zo klinkt je tekst vriendelijker."],
+ ["l2","Hoe herken je een samengestelde zin?",["Er staan twee of meer persoonsvormen in","Hij is heel lang","Er staat een komma in","Er staat een vraagteken"],0,"Zoek de persoonsvormen met een ja-neevraag."],
+ ["l2","‘Elizabet is geboren in Varna, een plek in Bulgarije.’ Wat voor zin is dit?",["Enkelvoudig","Samengesteld met nevenschikking","Samengesteld met onderschikking"],0,"Er is maar één persoonsvorm (is)."],
+ ["l2","Welk woord is een nevenschikkend voegwoord?",["want","omdat","terwijl","wanneer"],0,"En, of, maar, want, dus."],
+ ["l2","Welk woord is een onderschikkend voegwoord?",["omdat","en","maar","dus"],0,"Het leidt een bijzin in."],
+ ["l2","Wat is de test voor nevenschikking?",["Laat je het voegwoord weg, dan hou je twee goede zinnen over","De bijzin kun je door één woord vervangen","Er is maar één PV","De PV staat achteraan"],0,"Een ja-neevraag geeft evenveel vragen als deelzinnen."],
+ ["l2","Wat gebeurt er met de woordvolgorde in een bijzin?",["Onderwerp en PV staan vaak niet meer naast elkaar; de PV schuift naar achteren","Er verandert niets","De PV staat altijd vooraan","Er is geen onderwerp"],0,"Bv. … omdat wij efficiëntie erg belangrijk vinden."],
+ ["l2","‘Mijn zus, die vandaag verjaart, is altijd vrolijk.’ Wat is ‘die’?",["Een betrekkelijk voornaamwoord","Een nevenschikkend voegwoord","Een persoonsvorm","Een onderwerp"],0,"Het leidt de bijzin ‘die vandaag verjaart’ in."],
+ ["l3","Wie is de protagonist?",["Het hoofdpersonage","De tegenspeler","Een figurant","De verteller"],0,"Rond dit personage draait het hele gebeuren."],
+ ["l3","Wat doet de antagonist?",["Hij maakt het de protagonist moeilijk","Hij helpt de protagonist","Hij vertelt het verhaal","Hij staat op de achtergrond"],0,"Vaak is hij de directe aanleiding voor een crisis."],
+ ["l3","Een stripfiguur die altijd op dezelfde manier reageert, is een …",["vlak karakter","vol karakter","protagonist","antagonist"],0,"Vlakke karakters zijn stereotiep."],
+ ["l3","Wat is typecasting?",["Een acteur wordt steeds in hetzelfde type rol gecast","Een acteur speelt elke keer een andere rol","Een boek wordt verfilmd","Een personage maakt een evolutie door"],0,"Bv. altijd de slechterik."],
+ ["l3","Hoe kom je te weten hoe personages zich tot elkaar verhouden?",["Uit de verteller én uit de gedachten, gevoelens, gesprekken en acties van de personages","Alleen uit de titel","Alleen uit de cover","Dat kan niet"],0,"Tip uit de Leerhulp."],
+ ["l4","Het vliegtuig … een uur te laat. (landen)",["landde","landte","geland"],0,"Stam land eindigt niet op een SoFTKeTCHuP-letter ➜ -de."],
+ ["l4","De artiest … heel erg na het optreden. (zweten)",["zweette","zweetde","gezweet"],0,"Stam zweet eindigt op t ➜ -te."],
+ ["l4","Wie heeft je die roddel …? (vertellen)",["verteld","vertelt","vertelde"],0,"Voltooid deelwoord: vertelde ➜ verteld."],
+ ["l4","De schoonmaakster heeft de vloer goed … (schrobben)",["geschrobd","geschrobt","schrobde"],0,"Schrobde ➜ geschrobd."],
+ ["l4","De directie … dat die jongens moeten nablijven. (beslissen)",["besliste","beslisde","beslist"],0,"Stam beslis eindigt op s ➜ -te."],
+ ["l4","Welke werkwoorden zijn koppelwerkwoorden?",["zijn, worden, blijven, blijken, lijken, schijnen","hebben, gaan, komen","lopen, eten, slapen","kunnen, mogen, moeten"],0,"Ezelsbruggetje: Z WoBBeLS."],
+ ["l4","‘Dat verhaal blijkt vals.’ Welk gezegde?",["Naamwoordelijk gezegde","Werkwoordelijk gezegde"],0,"Blijken is een koppelwerkwoord: het zegt wat het verhaal is."],
+ ["l4","‘De brandweermannen zullen het vuur blussen.’ Wat is het hoofdwerkwoord?",["blussen","zullen","vuur"],0,"PV + infinitief ➜ de infinitief is het hoofdwerkwoord."]
+],
+gaten:[
+ {id:"n2-g-l1",les:"l1",titel:"Objectief en subjectief",
+  tekst:"Objectief taalgebruik is gebaseerd op {feiten}, subjectief taalgebruik op een {mening}. De objectieve betekenis van een woord is de {denotatie}, de gevoelswaarde is de {connotatie}. Een overdrijving heet een {hyperbool}. Iets zwakker uitdrukken is een {understatement}. Een verzachtende uitdrukking is een {eufemisme}, een kwetsend woord een {dysfemisme}.",
+  extra:["bijzin","protagonist","typecasting"]},
+ {id:"n2-g-l2",les:"l2",titel:"De samengestelde zin",
+  tekst:"Een zin met één persoonsvorm is {enkelvoudig}. Een zin met twee of meer persoonsvormen is {samengesteld}. Bij {nevenschikking} verbind je gelijkwaardige zinnen met woorden als en, of, maar, {want} en dus. Bij {onderschikking} heb je een hoofdzin en een {bijzin}, ingeleid door een woord als {omdat} of een betrekkelijk voornaamwoord zoals {die}.",
+  extra:["denotatie","antagonist","eufemisme"]},
+ {id:"n2-g-l4",les:"l4",titel:"Spelling verleden tijd en voltooid deelwoord",
+  tekst:"Het vliegtuig {landde} een uur te laat. De artiest {zweette} heel erg. Na de val {bloedde} de voetballer hevig. Wie heeft je die roddel {verteld}? De directie {besliste} dat ze moesten nablijven. De vloer is goed {geschrobd}.",
+  extra:["landte","vertelt","geschrobt"]}
+]
+}
+,
+{
+ "id": "n3",
+ "titel": "N3 – Onregelmatige werkwoorden",
+ "lessen": [
+  {
+   "id": "l1",
+   "kort": "b – g (bakken … graven)"
+  },
+  {
+   "id": "l2",
+   "kort": "h – o (hangen … overlijden)"
+  },
+  {
+   "id": "l3",
+   "kort": "r – s (raden … strijken)"
+  },
+  {
+   "id": "l4",
+   "kort": "t – z (trekken … zwijgen)"
+  }
+ ],
+ "kaarten": [
+  [
+   "l1",
+   "begrip",
+   "bakken",
+   "bakte – bakten – gebakken (heb)"
+  ],
+  [
+   "l1",
+   "begrip",
+   "bederven",
+   "bedierf – bedierven – bedorven (heb/ben)"
+  ],
+  [
+   "l1",
+   "begrip",
+   "bedriegen",
+   "bedroog – bedrogen – bedrogen (heb)"
+  ],
+  [
+   "l1",
+   "begrip",
+   "beginnen",
+   "begon – begonnen – begonnen (ben)"
+  ],
+  [
+   "l1",
+   "begrip",
+   "begrijpen",
+   "begreep – begrepen – begrepen (heb)"
+  ],
+  [
+   "l1",
+   "begrip",
+   "bevallen",
+   "beviel – bevielen – bevallen (ben)"
+  ],
+  [
+   "l1",
+   "begrip",
+   "bewegen",
+   "bewoog – bewogen – bewogen (heb)"
+  ],
+  [
+   "l1",
+   "begrip",
+   "bezoeken",
+   "bezocht – bezochten – bezocht (heb)"
+  ],
+  [
+   "l1",
+   "begrip",
+   "bidden",
+   "bad – baden – gebeden (heb)"
+  ],
+  [
+   "l1",
+   "begrip",
+   "bieden",
+   "bood – boden – geboden (heb)"
+  ],
+  [
+   "l1",
+   "begrip",
+   "bijten",
+   "beet – beten – gebeten (heb)"
+  ],
+  [
+   "l1",
+   "begrip",
+   "binden",
+   "bond – bonden – gebonden (heb)"
+  ],
+  [
+   "l1",
+   "begrip",
+   "blazen",
+   "blies – bliezen – geblazen (heb)"
+  ],
+  [
+   "l1",
+   "begrip",
+   "blijken",
+   "bleek – bleken – gebleken (is)"
+  ],
+  [
+   "l1",
+   "begrip",
+   "blijven",
+   "bleef – bleven – gebleven (ben)"
+  ],
+  [
+   "l1",
+   "begrip",
+   "braden",
+   "braadde – braadden – gebraden (heb)"
+  ],
+  [
+   "l1",
+   "begrip",
+   "breken",
+   "brak – braken – gebroken (heb)"
+  ],
+  [
+   "l1",
+   "begrip",
+   "brengen",
+   "bracht – brachten – gebracht (heb)"
+  ],
+  [
+   "l1",
+   "begrip",
+   "buigen",
+   "boog – bogen – gebogen (heb)"
+  ],
+  [
+   "l1",
+   "begrip",
+   "denken",
+   "dacht – dachten – gedacht (heb)"
+  ],
+  [
+   "l1",
+   "begrip",
+   "doen",
+   "deed – deden – gedaan (heb)"
+  ],
+  [
+   "l1",
+   "begrip",
+   "dragen",
+   "droeg – droegen – gedragen (heb)"
+  ],
+  [
+   "l1",
+   "begrip",
+   "drijven",
+   "dreef – dreven – gedreven (ben/heb)"
+  ],
+  [
+   "l1",
+   "begrip",
+   "drinken",
+   "dronk – dronken – gedronken (heb)"
+  ],
+  [
+   "l1",
+   "begrip",
+   "duiken",
+   "dook – doken – gedoken (ben/heb)"
+  ],
+  [
+   "l1",
+   "begrip",
+   "dwingen",
+   "dwong – dwongen – gedwongen (heb)"
+  ],
+  [
+   "l1",
+   "begrip",
+   "ervaren",
+   "ervoer – ervoeren – ervaren (heb)"
+  ],
+  [
+   "l1",
+   "begrip",
+   "eten",
+   "at – aten – gegeten (heb)"
+  ],
+  [
+   "l1",
+   "begrip",
+   "fluiten",
+   "floot – floten – gefloten (heb)"
+  ],
+  [
+   "l1",
+   "begrip",
+   "gaan",
+   "ging – gingen – gegaan (ben)"
+  ],
+  [
+   "l1",
+   "begrip",
+   "genezen",
+   "genas – genazen – genezen (ben/heb)"
+  ],
+  [
+   "l1",
+   "begrip",
+   "genieten",
+   "genoot – genoten – genoten (heb)"
+  ],
+  [
+   "l1",
+   "begrip",
+   "geven",
+   "gaf – gaven – gegeven (heb)"
+  ],
+  [
+   "l1",
+   "begrip",
+   "gieten",
+   "goot – goten – gegoten (heb)"
+  ],
+  [
+   "l1",
+   "begrip",
+   "glijden",
+   "gleed – gleden – gegleden (ben/heb)"
+  ],
+  [
+   "l1",
+   "begrip",
+   "glimmen",
+   "glom – glommen – geglommen (heb)"
+  ],
+  [
+   "l1",
+   "begrip",
+   "graven",
+   "groef – groeven – gegraven (heb)"
+  ],
+  [
+   "l2",
+   "begrip",
+   "hangen",
+   "hing – hingen – gehangen (heb)"
+  ],
+  [
+   "l2",
+   "begrip",
+   "hebben",
+   "had – hadden – gehad (heb)"
+  ],
+  [
+   "l2",
+   "begrip",
+   "helpen",
+   "hielp – hielpen – geholpen (heb)"
+  ],
+  [
+   "l2",
+   "begrip",
+   "heten",
+   "heette – heetten – geheten (heb)"
+  ],
+  [
+   "l2",
+   "begrip",
+   "houden",
+   "hield – hielden – gehouden (heb)"
+  ],
+  [
+   "l2",
+   "begrip",
+   "kiezen",
+   "koos – kozen – gekozen (heb)"
+  ],
+  [
+   "l2",
+   "begrip",
+   "kijken",
+   "keek – keken – gekeken (heb)"
+  ],
+  [
+   "l2",
+   "begrip",
+   "klimmen",
+   "klom – klommen – geklommen (ben/heb)"
+  ],
+  [
+   "l2",
+   "begrip",
+   "klinken",
+   "klonk – klonken – geklonken (heb)"
+  ],
+  [
+   "l2",
+   "begrip",
+   "knijpen",
+   "kneep – knepen – geknepen (heb)"
+  ],
+  [
+   "l2",
+   "begrip",
+   "komen",
+   "kwam – kwamen – gekomen (ben)"
+  ],
+  [
+   "l2",
+   "begrip",
+   "kopen",
+   "kocht – kochten – gekocht (heb)"
+  ],
+  [
+   "l2",
+   "begrip",
+   "krijgen",
+   "kreeg – kregen – gekregen (heb)"
+  ],
+  [
+   "l2",
+   "begrip",
+   "krimpen",
+   "kromp – krompen – gekrompen (ben/heb)"
+  ],
+  [
+   "l2",
+   "begrip",
+   "kruipen",
+   "kroop – kropen – gekropen (ben/heb)"
+  ],
+  [
+   "l2",
+   "begrip",
+   "kunnen",
+   "kon – konden – gekund (heb)"
+  ],
+  [
+   "l2",
+   "begrip",
+   "lachen",
+   "lachte – lachten – gelachen (heb)"
+  ],
+  [
+   "l2",
+   "begrip",
+   "laden",
+   "laadde – laadden – geladen (heb)"
+  ],
+  [
+   "l2",
+   "begrip",
+   "laten",
+   "liet – lieten – gelaten (heb)"
+  ],
+  [
+   "l2",
+   "begrip",
+   "lezen",
+   "las – lazen – gelezen (heb)"
+  ],
+  [
+   "l2",
+   "begrip",
+   "liegen",
+   "loog – logen – gelogen (heb)"
+  ],
+  [
+   "l2",
+   "begrip",
+   "liggen",
+   "lag – lagen – gelegen (heb)"
+  ],
+  [
+   "l2",
+   "begrip",
+   "lijden",
+   "leed – leden – geleden (heb)"
+  ],
+  [
+   "l2",
+   "begrip",
+   "lijken",
+   "leek – leken – geleken (heb)"
+  ],
+  [
+   "l2",
+   "begrip",
+   "lopen",
+   "liep – liepen – gelopen (ben/heb)"
+  ],
+  [
+   "l2",
+   "begrip",
+   "meten",
+   "mat – maten – gemeten (heb)"
+  ],
+  [
+   "l2",
+   "begrip",
+   "moeten",
+   "moest – moesten – gemoeten (heb)"
+  ],
+  [
+   "l2",
+   "begrip",
+   "mogen",
+   "mocht – mochten – gemogen (heb)"
+  ],
+  [
+   "l2",
+   "begrip",
+   "nemen",
+   "nam – namen – genomen (heb)"
+  ],
+  [
+   "l2",
+   "begrip",
+   "ontbijten",
+   "ontbeet – ontbeten – ontbeten (heb)"
+  ],
+  [
+   "l2",
+   "begrip",
+   "ontwerpen",
+   "ontwierp – ontwierpen – ontworpen (heb)"
+  ],
+  [
+   "l2",
+   "begrip",
+   "overlijden",
+   "overleed – overleden – overleden (ben)"
+  ],
+  [
+   "l3",
+   "begrip",
+   "raden",
+   "raadde – raadden – geraden (heb)"
+  ],
+  [
+   "l3",
+   "begrip",
+   "rijden",
+   "reed – reden – gereden (ben/heb)"
+  ],
+  [
+   "l3",
+   "begrip",
+   "roepen",
+   "riep – riepen – geroepen (heb)"
+  ],
+  [
+   "l3",
+   "begrip",
+   "ruiken",
+   "rook – roken – geroken (heb)"
+  ],
+  [
+   "l3",
+   "begrip",
+   "scheiden",
+   "scheidde – scheidden – gescheiden (ben/heb)"
+  ],
+  [
+   "l3",
+   "begrip",
+   "schelden",
+   "schold – scholden – gescholden (heb)"
+  ],
+  [
+   "l3",
+   "begrip",
+   "schenken",
+   "schonk – schonken – geschonken (heb)"
+  ],
+  [
+   "l3",
+   "begrip",
+   "scheren",
+   "schoor – schoren – geschoren (heb)"
+  ],
+  [
+   "l3",
+   "begrip",
+   "schieten",
+   "schoot – schoten – geschoten (heb)"
+  ],
+  [
+   "l3",
+   "begrip",
+   "schijnen",
+   "scheen – schenen – geschenen (heb)"
+  ],
+  [
+   "l3",
+   "begrip",
+   "schrijven",
+   "schreef – schreven – geschreven (heb)"
+  ],
+  [
+   "l3",
+   "begrip",
+   "schrikken",
+   "schrok – schrokken – geschrokken (ben)"
+  ],
+  [
+   "l3",
+   "begrip",
+   "schuiven",
+   "schoof – schoven – geschoven (ben/heb)"
+  ],
+  [
+   "l3",
+   "begrip",
+   "slaan",
+   "sloeg – sloegen – geslagen (heb)"
+  ],
+  [
+   "l3",
+   "begrip",
+   "slapen",
+   "sliep – sliepen – geslapen (heb)"
+  ],
+  [
+   "l3",
+   "begrip",
+   "slijpen",
+   "sleep – slepen – geslepen (heb)"
+  ],
+  [
+   "l3",
+   "begrip",
+   "sluipen",
+   "sloop – slopen – geslopen (ben)"
+  ],
+  [
+   "l3",
+   "begrip",
+   "sluiten",
+   "sloot – sloten – gesloten (heb)"
+  ],
+  [
+   "l3",
+   "begrip",
+   "smelten",
+   "smolt – smolten – gesmolten (heb)"
+  ],
+  [
+   "l3",
+   "begrip",
+   "snijden",
+   "sneed – sneden – gesneden (heb)"
+  ],
+  [
+   "l3",
+   "begrip",
+   "snuiten",
+   "snoot – snoten – gesnoten (heb)"
+  ],
+  [
+   "l3",
+   "begrip",
+   "snuiven",
+   "snoof – snoven – gesnoven (heb)"
+  ],
+  [
+   "l3",
+   "begrip",
+   "spijten",
+   "speet (het) – – – gespeten (heeft)"
+  ],
+  [
+   "l3",
+   "begrip",
+   "spreken",
+   "sprak – spraken – gesproken (heb)"
+  ],
+  [
+   "l3",
+   "begrip",
+   "springen",
+   "sprong – sprongen – gesprongen (ben/heb)"
+  ],
+  [
+   "l3",
+   "begrip",
+   "spuiten",
+   "spoot – spoten – gespoten (heb)"
+  ],
+  [
+   "l3",
+   "begrip",
+   "staan",
+   "stond – stonden – gestaan (heb)"
+  ],
+  [
+   "l3",
+   "begrip",
+   "steken",
+   "stak – staken – gestoken (heb)"
+  ],
+  [
+   "l3",
+   "begrip",
+   "stelen",
+   "stal – stalen – gestolen (heb)"
+  ],
+  [
+   "l3",
+   "begrip",
+   "sterven",
+   "stierf – stierven – gestorven (ben)"
+  ],
+  [
+   "l3",
+   "begrip",
+   "stijgen",
+   "steeg – stegen – gestegen (ben)"
+  ],
+  [
+   "l3",
+   "begrip",
+   "stinken",
+   "stonk – stonken – gestonken (heb)"
+  ],
+  [
+   "l3",
+   "begrip",
+   "strijden",
+   "streed – streden – gestreden (heb)"
+  ],
+  [
+   "l3",
+   "begrip",
+   "strijken",
+   "streek – streken – gestreken (heb)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "trekken",
+   "trok – trokken – getrokken (ben/heb)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "vallen",
+   "viel – vielen – gevallen (ben)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "vangen",
+   "ving – vingen – gevangen (heb)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "varen",
+   "voer – voeren – gevaren (ben/heb)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "vechten",
+   "vocht – vochten – gevochten (heb)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "verbieden",
+   "verbood – verboden – verboden (heb)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "verdwijnen",
+   "verdween – verdwenen – verdwenen (ben)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "vergelijken",
+   "vergeleek – vergeleken – vergeleken (heb)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "vergeten",
+   "vergat – vergaten – vergeten (ben/heb)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "verliezen",
+   "verloor – verloren – verloren (ben/heb)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "vermijden",
+   "vermeed – vermeden – vermeden (heb)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "verraden",
+   "verraadde – verraadden – verraden (heb)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "vertrekken",
+   "vertrok – vertrokken – vertrokken (ben)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "verwijten",
+   "verweet – verweten – verweten (heb)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "verzinnen",
+   "verzon – verzonnen – verzonnen (heb)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "vinden",
+   "vond – vonden – gevonden (heb)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "vliegen",
+   "vloog – vlogen – gevlogen (ben/heb)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "vouwen",
+   "vouwde – vouwden – gevouwen (heb)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "vragen",
+   "vroeg – vroegen – gevraagd (heb)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "vriezen",
+   "vroor (het) – – – gevroren (heeft)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "wassen",
+   "waste – wasten – gewassen (ben/heb)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "wegen",
+   "woog – wogen – gewogen (heb)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "werpen",
+   "wierp – wierpen – geworpen (heb)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "weten",
+   "wist – wisten – geweten (heb)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "wijzen",
+   "wees – wezen – gewezen (heb)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "willen",
+   "wilde/wou – wilden/wouden – gewild (heb)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "winnen",
+   "won – wonnen – gewonnen (heb)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "worden",
+   "werd – werden – geworden (ben)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "wrijven",
+   "wreef – wreven – gewreven (heb)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "zeggen",
+   "zei – zeiden – gezegd (heb)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "zenden",
+   "zond – zonden – gezonden (heb)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "zien",
+   "zag – zagen – gezien (heb)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "zijn",
+   "was – waren – geweest (ben)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "zingen",
+   "zong – zongen – gezongen (heb)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "zinken",
+   "zonk – zonken – gezonken (ben)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "zitten",
+   "zat – zaten – gezeten (heb)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "zoeken",
+   "zocht – zochten – gezocht (heb)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "zuigen",
+   "zoog – zogen – gezogen (heb)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "zullen",
+   "zou – zouden – –"
+  ],
+  [
+   "l4",
+   "begrip",
+   "zwemmen",
+   "zwom – zwommen – gezwommen (ben/heb)"
+  ],
+  [
+   "l4",
+   "begrip",
+   "zwijgen",
+   "zweeg – zwegen – gezwegen (heb)"
+  ]
+ ],
+ "sorteer": [
+  {
+   "id": "n3-s-hww1",
+   "les": "mix",
+   "titel": "Hebben of zijn? (1)",
+   "opdracht": "Welk hulpwerkwoord hoort bij het voltooid deelwoord volgens de lijst? ‘beide’ = (ben/heb)",
+   "kolommen": [
+    "zijn",
+    "hebben",
+    "beide"
+   ],
+   "items": [
+    [
+     "beginnen",
+     0
+    ],
+    [
+     "gaan",
+     0
+    ],
+    [
+     "sluipen",
+     0
+    ],
+    [
+     "bakken",
+     1
+    ],
+    [
+     "bezoeken",
+     1
+    ],
+    [
+     "binden",
+     1
+    ],
+    [
+     "bederven",
+     2
+    ],
+    [
+     "glijden",
+     2
+    ],
+    [
+     "lopen",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "n3-s-hww2",
+   "les": "mix",
+   "titel": "Hebben of zijn? (2)",
+   "opdracht": "Welk hulpwerkwoord hoort bij het voltooid deelwoord volgens de lijst? ‘beide’ = (ben/heb)",
+   "kolommen": [
+    "zijn",
+    "hebben",
+    "beide"
+   ],
+   "items": [
+    [
+     "bevallen",
+     0
+    ],
+    [
+     "komen",
+     0
+    ],
+    [
+     "sterven",
+     0
+    ],
+    [
+     "bedriegen",
+     1
+    ],
+    [
+     "bidden",
+     1
+    ],
+    [
+     "blazen",
+     1
+    ],
+    [
+     "drijven",
+     2
+    ],
+    [
+     "klimmen",
+     2
+    ],
+    [
+     "rijden",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "n3-s-hww3",
+   "les": "mix",
+   "titel": "Hebben of zijn? (3)",
+   "opdracht": "Welk hulpwerkwoord hoort bij het voltooid deelwoord volgens de lijst? ‘beide’ = (ben/heb)",
+   "kolommen": [
+    "zijn",
+    "hebben",
+    "beide"
+   ],
+   "items": [
+    [
+     "blijken",
+     0
+    ],
+    [
+     "overlijden",
+     0
+    ],
+    [
+     "stijgen",
+     0
+    ],
+    [
+     "begrijpen",
+     1
+    ],
+    [
+     "bieden",
+     1
+    ],
+    [
+     "braden",
+     1
+    ],
+    [
+     "duiken",
+     2
+    ],
+    [
+     "krimpen",
+     2
+    ],
+    [
+     "scheiden",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "n3-s-hww4",
+   "les": "mix",
+   "titel": "Hebben of zijn? (4)",
+   "opdracht": "Welk hulpwerkwoord hoort bij het voltooid deelwoord volgens de lijst? ‘beide’ = (ben/heb)",
+   "kolommen": [
+    "zijn",
+    "hebben",
+    "beide"
+   ],
+   "items": [
+    [
+     "blijven",
+     0
+    ],
+    [
+     "schrikken",
+     0
+    ],
+    [
+     "vallen",
+     0
+    ],
+    [
+     "bewegen",
+     1
+    ],
+    [
+     "bijten",
+     1
+    ],
+    [
+     "breken",
+     1
+    ],
+    [
+     "genezen",
+     2
+    ],
+    [
+     "kruipen",
+     2
+    ],
+    [
+     "schuiven",
+     2
+    ]
+   ]
+  }
+ ],
+ "volgorde": [],
+ "verbind": [
+  {
+   "id": "n3-c-l1-1",
+   "les": "l1",
+   "titel": "Voltooid deelwoord bakken … bevallen",
+   "opdracht": "Verbind de infinitief met het voltooid deelwoord.",
+   "paren": [
+    [
+     "bakken",
+     "gebakken"
+    ],
+    [
+     "bederven",
+     "bedorven"
+    ],
+    [
+     "bedriegen",
+     "bedrogen"
+    ],
+    [
+     "beginnen",
+     "begonnen"
+    ],
+    [
+     "begrijpen",
+     "begrepen"
+    ],
+    [
+     "bevallen",
+     "bevallen"
+    ]
+   ]
+  },
+  {
+   "id": "n3-c-l1-2",
+   "les": "l1",
+   "titel": "Voltooid deelwoord bewegen … binden",
+   "opdracht": "Verbind de infinitief met het voltooid deelwoord.",
+   "paren": [
+    [
+     "bewegen",
+     "bewogen"
+    ],
+    [
+     "bezoeken",
+     "bezocht"
+    ],
+    [
+     "bidden",
+     "gebeden"
+    ],
+    [
+     "bieden",
+     "geboden"
+    ],
+    [
+     "bijten",
+     "gebeten"
+    ],
+    [
+     "binden",
+     "gebonden"
+    ]
+   ]
+  },
+  {
+   "id": "n3-c-l1-3",
+   "les": "l1",
+   "titel": "Voltooid deelwoord blazen … brengen",
+   "opdracht": "Verbind de infinitief met het voltooid deelwoord.",
+   "paren": [
+    [
+     "blazen",
+     "geblazen"
+    ],
+    [
+     "blijken",
+     "gebleken"
+    ],
+    [
+     "blijven",
+     "gebleven"
+    ],
+    [
+     "braden",
+     "gebraden"
+    ],
+    [
+     "breken",
+     "gebroken"
+    ],
+    [
+     "brengen",
+     "gebracht"
+    ]
+   ]
+  },
+  {
+   "id": "n3-c-l1-4",
+   "les": "l1",
+   "titel": "Voltooid deelwoord buigen … drinken",
+   "opdracht": "Verbind de infinitief met het voltooid deelwoord.",
+   "paren": [
+    [
+     "buigen",
+     "gebogen"
+    ],
+    [
+     "denken",
+     "gedacht"
+    ],
+    [
+     "doen",
+     "gedaan"
+    ],
+    [
+     "dragen",
+     "gedragen"
+    ],
+    [
+     "drijven",
+     "gedreven"
+    ],
+    [
+     "drinken",
+     "gedronken"
+    ]
+   ]
+  },
+  {
+   "id": "n3-c-l1-5",
+   "les": "l1",
+   "titel": "Voltooid deelwoord duiken … gaan",
+   "opdracht": "Verbind de infinitief met het voltooid deelwoord.",
+   "paren": [
+    [
+     "duiken",
+     "gedoken"
+    ],
+    [
+     "dwingen",
+     "gedwongen"
+    ],
+    [
+     "ervaren",
+     "ervaren"
+    ],
+    [
+     "eten",
+     "gegeten"
+    ],
+    [
+     "fluiten",
+     "gefloten"
+    ],
+    [
+     "gaan",
+     "gegaan"
+    ]
+   ]
+  },
+  {
+   "id": "n3-c-l1-6",
+   "les": "l1",
+   "titel": "Voltooid deelwoord genezen … glimmen",
+   "opdracht": "Verbind de infinitief met het voltooid deelwoord.",
+   "paren": [
+    [
+     "genezen",
+     "genezen"
+    ],
+    [
+     "genieten",
+     "genoten"
+    ],
+    [
+     "geven",
+     "gegeven"
+    ],
+    [
+     "gieten",
+     "gegoten"
+    ],
+    [
+     "glijden",
+     "gegleden"
+    ],
+    [
+     "glimmen",
+     "geglommen"
+    ]
+   ]
+  },
+  {
+   "id": "n3-c-l2-1",
+   "les": "l2",
+   "titel": "Voltooid deelwoord hangen … kiezen",
+   "opdracht": "Verbind de infinitief met het voltooid deelwoord.",
+   "paren": [
+    [
+     "hangen",
+     "gehangen"
+    ],
+    [
+     "hebben",
+     "gehad"
+    ],
+    [
+     "helpen",
+     "geholpen"
+    ],
+    [
+     "heten",
+     "geheten"
+    ],
+    [
+     "houden",
+     "gehouden"
+    ],
+    [
+     "kiezen",
+     "gekozen"
+    ]
+   ]
+  },
+  {
+   "id": "n3-c-l2-2",
+   "les": "l2",
+   "titel": "Voltooid deelwoord kijken … kopen",
+   "opdracht": "Verbind de infinitief met het voltooid deelwoord.",
+   "paren": [
+    [
+     "kijken",
+     "gekeken"
+    ],
+    [
+     "klimmen",
+     "geklommen"
+    ],
+    [
+     "klinken",
+     "geklonken"
+    ],
+    [
+     "knijpen",
+     "geknepen"
+    ],
+    [
+     "komen",
+     "gekomen"
+    ],
+    [
+     "kopen",
+     "gekocht"
+    ]
+   ]
+  },
+  {
+   "id": "n3-c-l2-3",
+   "les": "l2",
+   "titel": "Voltooid deelwoord krijgen … laden",
+   "opdracht": "Verbind de infinitief met het voltooid deelwoord.",
+   "paren": [
+    [
+     "krijgen",
+     "gekregen"
+    ],
+    [
+     "krimpen",
+     "gekrompen"
+    ],
+    [
+     "kruipen",
+     "gekropen"
+    ],
+    [
+     "kunnen",
+     "gekund"
+    ],
+    [
+     "lachen",
+     "gelachen"
+    ],
+    [
+     "laden",
+     "geladen"
+    ]
+   ]
+  },
+  {
+   "id": "n3-c-l2-4",
+   "les": "l2",
+   "titel": "Voltooid deelwoord laten … lijken",
+   "opdracht": "Verbind de infinitief met het voltooid deelwoord.",
+   "paren": [
+    [
+     "laten",
+     "gelaten"
+    ],
+    [
+     "lezen",
+     "gelezen"
+    ],
+    [
+     "liegen",
+     "gelogen"
+    ],
+    [
+     "liggen",
+     "gelegen"
+    ],
+    [
+     "lijden",
+     "geleden"
+    ],
+    [
+     "lijken",
+     "geleken"
+    ]
+   ]
+  },
+  {
+   "id": "n3-c-l2-5",
+   "les": "l2",
+   "titel": "Voltooid deelwoord lopen … ontbijten",
+   "opdracht": "Verbind de infinitief met het voltooid deelwoord.",
+   "paren": [
+    [
+     "lopen",
+     "gelopen"
+    ],
+    [
+     "meten",
+     "gemeten"
+    ],
+    [
+     "moeten",
+     "gemoeten"
+    ],
+    [
+     "mogen",
+     "gemogen"
+    ],
+    [
+     "nemen",
+     "genomen"
+    ],
+    [
+     "ontbijten",
+     "ontbeten"
+    ]
+   ]
+  },
+  {
+   "id": "n3-c-l3-1",
+   "les": "l3",
+   "titel": "Voltooid deelwoord raden … schelden",
+   "opdracht": "Verbind de infinitief met het voltooid deelwoord.",
+   "paren": [
+    [
+     "raden",
+     "geraden"
+    ],
+    [
+     "rijden",
+     "gereden"
+    ],
+    [
+     "roepen",
+     "geroepen"
+    ],
+    [
+     "ruiken",
+     "geroken"
+    ],
+    [
+     "scheiden",
+     "gescheiden"
+    ],
+    [
+     "schelden",
+     "gescholden"
+    ]
+   ]
+  },
+  {
+   "id": "n3-c-l3-2",
+   "les": "l3",
+   "titel": "Voltooid deelwoord schenken … schrikken",
+   "opdracht": "Verbind de infinitief met het voltooid deelwoord.",
+   "paren": [
+    [
+     "schenken",
+     "geschonken"
+    ],
+    [
+     "scheren",
+     "geschoren"
+    ],
+    [
+     "schieten",
+     "geschoten"
+    ],
+    [
+     "schijnen",
+     "geschenen"
+    ],
+    [
+     "schrijven",
+     "geschreven"
+    ],
+    [
+     "schrikken",
+     "geschrokken"
+    ]
+   ]
+  },
+  {
+   "id": "n3-c-l3-3",
+   "les": "l3",
+   "titel": "Voltooid deelwoord schuiven … sluiten",
+   "opdracht": "Verbind de infinitief met het voltooid deelwoord.",
+   "paren": [
+    [
+     "schuiven",
+     "geschoven"
+    ],
+    [
+     "slaan",
+     "geslagen"
+    ],
+    [
+     "slapen",
+     "geslapen"
+    ],
+    [
+     "slijpen",
+     "geslepen"
+    ],
+    [
+     "sluipen",
+     "geslopen"
+    ],
+    [
+     "sluiten",
+     "gesloten"
+    ]
+   ]
+  },
+  {
+   "id": "n3-c-l3-4",
+   "les": "l3",
+   "titel": "Voltooid deelwoord smelten … spreken",
+   "opdracht": "Verbind de infinitief met het voltooid deelwoord.",
+   "paren": [
+    [
+     "smelten",
+     "gesmolten"
+    ],
+    [
+     "snijden",
+     "gesneden"
+    ],
+    [
+     "snuiten",
+     "gesnoten"
+    ],
+    [
+     "snuiven",
+     "gesnoven"
+    ],
+    [
+     "spijten",
+     "gespeten"
+    ],
+    [
+     "spreken",
+     "gesproken"
+    ]
+   ]
+  },
+  {
+   "id": "n3-c-l3-5",
+   "les": "l3",
+   "titel": "Voltooid deelwoord springen … sterven",
+   "opdracht": "Verbind de infinitief met het voltooid deelwoord.",
+   "paren": [
+    [
+     "springen",
+     "gesprongen"
+    ],
+    [
+     "spuiten",
+     "gespoten"
+    ],
+    [
+     "staan",
+     "gestaan"
+    ],
+    [
+     "steken",
+     "gestoken"
+    ],
+    [
+     "stelen",
+     "gestolen"
+    ],
+    [
+     "sterven",
+     "gestorven"
+    ]
+   ]
+  },
+  {
+   "id": "n3-c-l3-6",
+   "les": "l3",
+   "titel": "Voltooid deelwoord stijgen … strijken",
+   "opdracht": "Verbind de infinitief met het voltooid deelwoord.",
+   "paren": [
+    [
+     "stijgen",
+     "gestegen"
+    ],
+    [
+     "stinken",
+     "gestonken"
+    ],
+    [
+     "strijden",
+     "gestreden"
+    ],
+    [
+     "strijken",
+     "gestreken"
+    ]
+   ]
+  },
+  {
+   "id": "n3-c-l4-1",
+   "les": "l4",
+   "titel": "Voltooid deelwoord trekken … verbieden",
+   "opdracht": "Verbind de infinitief met het voltooid deelwoord.",
+   "paren": [
+    [
+     "trekken",
+     "getrokken"
+    ],
+    [
+     "vallen",
+     "gevallen"
+    ],
+    [
+     "vangen",
+     "gevangen"
+    ],
+    [
+     "varen",
+     "gevaren"
+    ],
+    [
+     "vechten",
+     "gevochten"
+    ],
+    [
+     "verbieden",
+     "verboden"
+    ]
+   ]
+  },
+  {
+   "id": "n3-c-l4-2",
+   "les": "l4",
+   "titel": "Voltooid deelwoord verdwijnen … verraden",
+   "opdracht": "Verbind de infinitief met het voltooid deelwoord.",
+   "paren": [
+    [
+     "verdwijnen",
+     "verdwenen"
+    ],
+    [
+     "vergelijken",
+     "vergeleken"
+    ],
+    [
+     "vergeten",
+     "vergeten"
+    ],
+    [
+     "verliezen",
+     "verloren"
+    ],
+    [
+     "vermijden",
+     "vermeden"
+    ],
+    [
+     "verraden",
+     "verraden"
+    ]
+   ]
+  },
+  {
+   "id": "n3-c-l4-3",
+   "les": "l4",
+   "titel": "Voltooid deelwoord vertrekken … vouwen",
+   "opdracht": "Verbind de infinitief met het voltooid deelwoord.",
+   "paren": [
+    [
+     "vertrekken",
+     "vertrokken"
+    ],
+    [
+     "verwijten",
+     "verweten"
+    ],
+    [
+     "verzinnen",
+     "verzonnen"
+    ],
+    [
+     "vinden",
+     "gevonden"
+    ],
+    [
+     "vliegen",
+     "gevlogen"
+    ],
+    [
+     "vouwen",
+     "gevouwen"
+    ]
+   ]
+  },
+  {
+   "id": "n3-c-l4-4",
+   "les": "l4",
+   "titel": "Voltooid deelwoord vragen … weten",
+   "opdracht": "Verbind de infinitief met het voltooid deelwoord.",
+   "paren": [
+    [
+     "vragen",
+     "gevraagd"
+    ],
+    [
+     "vriezen",
+     "gevroren"
+    ],
+    [
+     "wassen",
+     "gewassen"
+    ],
+    [
+     "wegen",
+     "gewogen"
+    ],
+    [
+     "werpen",
+     "geworpen"
+    ],
+    [
+     "weten",
+     "geweten"
+    ]
+   ]
+  },
+  {
+   "id": "n3-c-l4-5",
+   "les": "l4",
+   "titel": "Voltooid deelwoord wijzen … zeggen",
+   "opdracht": "Verbind de infinitief met het voltooid deelwoord.",
+   "paren": [
+    [
+     "wijzen",
+     "gewezen"
+    ],
+    [
+     "willen",
+     "gewild"
+    ],
+    [
+     "winnen",
+     "gewonnen"
+    ],
+    [
+     "worden",
+     "geworden"
+    ],
+    [
+     "wrijven",
+     "gewreven"
+    ],
+    [
+     "zeggen",
+     "gezegd"
+    ]
+   ]
+  },
+  {
+   "id": "n3-c-l4-6",
+   "les": "l4",
+   "titel": "Voltooid deelwoord zenden … zitten",
+   "opdracht": "Verbind de infinitief met het voltooid deelwoord.",
+   "paren": [
+    [
+     "zenden",
+     "gezonden"
+    ],
+    [
+     "zien",
+     "gezien"
+    ],
+    [
+     "zijn",
+     "geweest"
+    ],
+    [
+     "zingen",
+     "gezongen"
+    ],
+    [
+     "zinken",
+     "gezonken"
+    ],
+    [
+     "zitten",
+     "gezeten"
+    ]
+   ]
+  },
+  {
+   "id": "n3-c-l4-7",
+   "les": "l4",
+   "titel": "Voltooid deelwoord zoeken … zwijgen",
+   "opdracht": "Verbind de infinitief met het voltooid deelwoord.",
+   "paren": [
+    [
+     "zoeken",
+     "gezocht"
+    ],
+    [
+     "zuigen",
+     "gezogen"
+    ],
+    [
+     "zwemmen",
+     "gezwommen"
+    ],
+    [
+     "zwijgen",
+     "gezwegen"
+    ]
+   ]
+  }
+ ],
+ "mc": [
+  [
+   "l1",
+   "Voltooid deelwoord van ‘bakken’?",
+   [
+    "gebakt",
+    "bakte",
+    "gebakken"
+   ],
+   2,
+   "bakken – bakte – bakten – gebakken (heb)"
+  ],
+  [
+   "l1",
+   "Verleden tijd enkelvoud van ‘bederven’?",
+   [
+    "bedorven",
+    "bedierf",
+    "bederfte"
+   ],
+   1,
+   "bederven – bedierf – bedierven – bedorven (heb/ben)"
+  ],
+  [
+   "l1",
+   "Voltooid deelwoord van ‘bedriegen’?",
+   [
+    "bedrogen",
+    "bedriegd",
+    "bedroog"
+   ],
+   0,
+   "bedriegen – bedroog – bedrogen – bedrogen (heb)"
+  ],
+  [
+   "l1",
+   "Verleden tijd enkelvoud van ‘beginnen’?",
+   [
+    "beginde",
+    "begonnen",
+    "begon"
+   ],
+   2,
+   "beginnen – begon – begonnen – begonnen (ben)"
+  ],
+  [
+   "l1",
+   "Voltooid deelwoord van ‘begrijpen’?",
+   [
+    "begreep",
+    "begrepen",
+    "begrijpt"
+   ],
+   1,
+   "begrijpen – begreep – begrepen – begrepen (heb)"
+  ],
+  [
+   "l1",
+   "Verleden tijd enkelvoud van ‘bevallen’?",
+   [
+    "beviel",
+    "bevalde",
+    "bevallen"
+   ],
+   0,
+   "bevallen – beviel – bevielen – bevallen (ben)"
+  ],
+  [
+   "l1",
+   "Voltooid deelwoord van ‘bewegen’?",
+   [
+    "beweegd",
+    "bewoog",
+    "bewogen"
+   ],
+   2,
+   "bewegen – bewoog – bewogen – bewogen (heb)"
+  ],
+  [
+   "l1",
+   "Verleden tijd enkelvoud van ‘bidden’?",
+   [
+    "bidde",
+    "gebeden",
+    "bad"
+   ],
+   2,
+   "bidden – bad – baden – gebeden (heb)"
+  ],
+  [
+   "l1",
+   "Voltooid deelwoord van ‘bieden’?",
+   [
+    "bood",
+    "geboden",
+    "gebied"
+   ],
+   1,
+   "bieden – bood – boden – geboden (heb)"
+  ],
+  [
+   "l1",
+   "Verleden tijd enkelvoud van ‘bijten’?",
+   [
+    "beet",
+    "bijtte",
+    "gebeten"
+   ],
+   0,
+   "bijten – beet – beten – gebeten (heb)"
+  ],
+  [
+   "l1",
+   "Voltooid deelwoord van ‘binden’?",
+   [
+    "gebind",
+    "bond",
+    "gebonden"
+   ],
+   2,
+   "binden – bond – bonden – gebonden (heb)"
+  ],
+  [
+   "l1",
+   "Verleden tijd enkelvoud van ‘blazen’?",
+   [
+    "geblazen",
+    "blies",
+    "blaaste"
+   ],
+   1,
+   "blazen – blies – bliezen – geblazen (heb)"
+  ],
+  [
+   "l1",
+   "Voltooid deelwoord van ‘blijken’?",
+   [
+    "gebleken",
+    "geblijkt",
+    "bleek"
+   ],
+   0,
+   "blijken – bleek – bleken – gebleken (is)"
+  ],
+  [
+   "l1",
+   "Verleden tijd enkelvoud van ‘blijven’?",
+   [
+    "blijfte",
+    "gebleven",
+    "bleef"
+   ],
+   2,
+   "blijven – bleef – bleven – gebleven (ben)"
+  ],
+  [
+   "l1",
+   "Voltooid deelwoord van ‘braden’?",
+   [
+    "braadde",
+    "gebraden",
+    "gebraad"
+   ],
+   1,
+   "braden – braadde – braadden – gebraden (heb)"
+  ],
+  [
+   "l1",
+   "Verleden tijd enkelvoud van ‘breken’?",
+   [
+    "brak",
+    "breekte",
+    "gebroken"
+   ],
+   0,
+   "breken – brak – braken – gebroken (heb)"
+  ],
+  [
+   "l1",
+   "Voltooid deelwoord van ‘brengen’?",
+   [
+    "gebrengd",
+    "bracht",
+    "gebracht"
+   ],
+   2,
+   "brengen – bracht – brachten – gebracht (heb)"
+  ],
+  [
+   "l1",
+   "Verleden tijd enkelvoud van ‘buigen’?",
+   [
+    "gebogen",
+    "boog",
+    "buigde"
+   ],
+   1,
+   "buigen – boog – bogen – gebogen (heb)"
+  ],
+  [
+   "l1",
+   "Voltooid deelwoord van ‘denken’?",
+   [
+    "gedacht",
+    "gedenkt",
+    "dacht"
+   ],
+   0,
+   "denken – dacht – dachten – gedacht (heb)"
+  ],
+  [
+   "l1",
+   "Verleden tijd enkelvoud van ‘doen’?",
+   [
+    "dode",
+    "gedaan",
+    "deed"
+   ],
+   2,
+   "doen – deed – deden – gedaan (heb)"
+  ],
+  [
+   "l1",
+   "Voltooid deelwoord van ‘dragen’?",
+   [
+    "droeg",
+    "gedragen",
+    "gedraagd"
+   ],
+   1,
+   "dragen – droeg – droegen – gedragen (heb)"
+  ],
+  [
+   "l1",
+   "Verleden tijd enkelvoud van ‘drijven’?",
+   [
+    "dreef",
+    "drijfte",
+    "gedreven"
+   ],
+   0,
+   "drijven – dreef – dreven – gedreven (ben/heb)"
+  ],
+  [
+   "l1",
+   "Voltooid deelwoord van ‘drinken’?",
+   [
+    "gedrinkt",
+    "dronk",
+    "gedronken"
+   ],
+   2,
+   "drinken – dronk – dronken – gedronken (heb)"
+  ],
+  [
+   "l1",
+   "Verleden tijd enkelvoud van ‘duiken’?",
+   [
+    "gedoken",
+    "dook",
+    "duikte"
+   ],
+   1,
+   "duiken – dook – doken – gedoken (ben/heb)"
+  ],
+  [
+   "l1",
+   "Voltooid deelwoord van ‘dwingen’?",
+   [
+    "gedwongen",
+    "gedwingd",
+    "dwong"
+   ],
+   0,
+   "dwingen – dwong – dwongen – gedwongen (heb)"
+  ],
+  [
+   "l1",
+   "Verleden tijd enkelvoud van ‘ervaren’?",
+   [
+    "ervaarde",
+    "ervaren",
+    "ervoer"
+   ],
+   2,
+   "ervaren – ervoer – ervoeren – ervaren (heb)"
+  ],
+  [
+   "l1",
+   "Voltooid deelwoord van ‘eten’?",
+   [
+    "at",
+    "gegeten",
+    "geet"
+   ],
+   1,
+   "eten – at – aten – gegeten (heb)"
+  ],
+  [
+   "l1",
+   "Verleden tijd enkelvoud van ‘fluiten’?",
+   [
+    "floot",
+    "fluitte",
+    "gefloten"
+   ],
+   0,
+   "fluiten – floot – floten – gefloten (heb)"
+  ],
+  [
+   "l1",
+   "Voltooid deelwoord van ‘gaan’?",
+   [
+    "gegaad",
+    "ging",
+    "gegaan"
+   ],
+   2,
+   "gaan – ging – gingen – gegaan (ben)"
+  ],
+  [
+   "l1",
+   "Verleden tijd enkelvoud van ‘genezen’?",
+   [
+    "genezen",
+    "genas",
+    "geneeste"
+   ],
+   1,
+   "genezen – genas – genazen – genezen (ben/heb)"
+  ],
+  [
+   "l1",
+   "Voltooid deelwoord van ‘genieten’?",
+   [
+    "genoten",
+    "geniet",
+    "genoot"
+   ],
+   0,
+   "genieten – genoot – genoten – genoten (heb)"
+  ],
+  [
+   "l1",
+   "Verleden tijd enkelvoud van ‘geven’?",
+   [
+    "geefte",
+    "gegeven",
+    "gaf"
+   ],
+   2,
+   "geven – gaf – gaven – gegeven (heb)"
+  ],
+  [
+   "l1",
+   "Voltooid deelwoord van ‘gieten’?",
+   [
+    "goot",
+    "gegoten",
+    "gegiet"
+   ],
+   1,
+   "gieten – goot – goten – gegoten (heb)"
+  ],
+  [
+   "l1",
+   "Verleden tijd enkelvoud van ‘glijden’?",
+   [
+    "gleed",
+    "glijdde",
+    "gegleden"
+   ],
+   0,
+   "glijden – gleed – gleden – gegleden (ben/heb)"
+  ],
+  [
+   "l1",
+   "Voltooid deelwoord van ‘glimmen’?",
+   [
+    "geglimd",
+    "glom",
+    "geglommen"
+   ],
+   2,
+   "glimmen – glom – glommen – geglommen (heb)"
+  ],
+  [
+   "l1",
+   "Verleden tijd enkelvoud van ‘graven’?",
+   [
+    "gegraven",
+    "groef",
+    "graafte"
+   ],
+   1,
+   "graven – groef – groeven – gegraven (heb)"
+  ],
+  [
+   "l2",
+   "Voltooid deelwoord van ‘hangen’?",
+   [
+    "gehangen",
+    "gehangd",
+    "hing"
+   ],
+   0,
+   "hangen – hing – hingen – gehangen (heb)"
+  ],
+  [
+   "l2",
+   "Verleden tijd enkelvoud van ‘hebben’?",
+   [
+    "hebde",
+    "gehad",
+    "had"
+   ],
+   2,
+   "hebben – had – hadden – gehad (heb)"
+  ],
+  [
+   "l2",
+   "Voltooid deelwoord van ‘helpen’?",
+   [
+    "hielp",
+    "geholpen",
+    "gehelpt"
+   ],
+   1,
+   "helpen – hielp – hielpen – geholpen (heb)"
+  ],
+  [
+   "l2",
+   "Voltooid deelwoord van ‘heten’?",
+   [
+    "geheet",
+    "heette",
+    "geheten"
+   ],
+   2,
+   "heten – heette – heetten – geheten (heb)"
+  ],
+  [
+   "l2",
+   "Verleden tijd enkelvoud van ‘houden’?",
+   [
+    "gehouden",
+    "hield",
+    "houdde"
+   ],
+   1,
+   "houden – hield – hielden – gehouden (heb)"
+  ],
+  [
+   "l2",
+   "Voltooid deelwoord van ‘kiezen’?",
+   [
+    "gekozen",
+    "gekiest",
+    "koos"
+   ],
+   0,
+   "kiezen – koos – kozen – gekozen (heb)"
+  ],
+  [
+   "l2",
+   "Verleden tijd enkelvoud van ‘kijken’?",
+   [
+    "kijkte",
+    "gekeken",
+    "keek"
+   ],
+   2,
+   "kijken – keek – keken – gekeken (heb)"
+  ],
+  [
+   "l2",
+   "Voltooid deelwoord van ‘klimmen’?",
+   [
+    "klom",
+    "geklommen",
+    "geklimd"
+   ],
+   1,
+   "klimmen – klom – klommen – geklommen (ben/heb)"
+  ],
+  [
+   "l2",
+   "Verleden tijd enkelvoud van ‘klinken’?",
+   [
+    "klonk",
+    "klinkte",
+    "geklonken"
+   ],
+   0,
+   "klinken – klonk – klonken – geklonken (heb)"
+  ],
+  [
+   "l2",
+   "Voltooid deelwoord van ‘knijpen’?",
+   [
+    "geknijpt",
+    "kneep",
+    "geknepen"
+   ],
+   2,
+   "knijpen – kneep – knepen – geknepen (heb)"
+  ],
+  [
+   "l2",
+   "Verleden tijd enkelvoud van ‘komen’?",
+   [
+    "gekomen",
+    "kwam",
+    "koomde"
+   ],
+   1,
+   "komen – kwam – kwamen – gekomen (ben)"
+  ],
+  [
+   "l2",
+   "Voltooid deelwoord van ‘kopen’?",
+   [
+    "gekocht",
+    "gekoopt",
+    "kocht"
+   ],
+   0,
+   "kopen – kocht – kochten – gekocht (heb)"
+  ],
+  [
+   "l2",
+   "Verleden tijd enkelvoud van ‘krijgen’?",
+   [
+    "krijgde",
+    "gekregen",
+    "kreeg"
+   ],
+   2,
+   "krijgen – kreeg – kregen – gekregen (heb)"
+  ],
+  [
+   "l2",
+   "Voltooid deelwoord van ‘krimpen’?",
+   [
+    "kromp",
+    "gekrompen",
+    "gekrimpt"
+   ],
+   1,
+   "krimpen – kromp – krompen – gekrompen (ben/heb)"
+  ],
+  [
+   "l2",
+   "Verleden tijd enkelvoud van ‘kruipen’?",
+   [
+    "kroop",
+    "kruipte",
+    "gekropen"
+   ],
+   0,
+   "kruipen – kroop – kropen – gekropen (ben/heb)"
+  ],
+  [
+   "l2",
+   "Voltooid deelwoord van ‘kunnen’?",
+   [
+    "gekuund",
+    "kon",
+    "gekund"
+   ],
+   2,
+   "kunnen – kon – konden – gekund (heb)"
+  ],
+  [
+   "l2",
+   "Voltooid deelwoord van ‘lachen’?",
+   [
+    "gelachen",
+    "gelacht",
+    "lachte"
+   ],
+   0,
+   "lachen – lachte – lachten – gelachen (heb)"
+  ],
+  [
+   "l2",
+   "Voltooid deelwoord van ‘laden’?",
+   [
+    "laadde",
+    "geladen",
+    "gelaad"
+   ],
+   1,
+   "laden – laadde – laadden – geladen (heb)"
+  ],
+  [
+   "l2",
+   "Verleden tijd enkelvoud van ‘laten’?",
+   [
+    "liet",
+    "laatte",
+    "gelaten"
+   ],
+   0,
+   "laten – liet – lieten – gelaten (heb)"
+  ],
+  [
+   "l2",
+   "Voltooid deelwoord van ‘lezen’?",
+   [
+    "geleest",
+    "las",
+    "gelezen"
+   ],
+   2,
+   "lezen – las – lazen – gelezen (heb)"
+  ],
+  [
+   "l2",
+   "Verleden tijd enkelvoud van ‘liegen’?",
+   [
+    "gelogen",
+    "loog",
+    "liegde"
+   ],
+   1,
+   "liegen – loog – logen – gelogen (heb)"
+  ],
+  [
+   "l2",
+   "Voltooid deelwoord van ‘liggen’?",
+   [
+    "gelegen",
+    "geligd",
+    "lag"
+   ],
+   0,
+   "liggen – lag – lagen – gelegen (heb)"
+  ],
+  [
+   "l2",
+   "Verleden tijd enkelvoud van ‘lijden’?",
+   [
+    "lijdde",
+    "geleden",
+    "leed"
+   ],
+   2,
+   "lijden – leed – leden – geleden (heb)"
+  ],
+  [
+   "l2",
+   "Voltooid deelwoord van ‘lijken’?",
+   [
+    "leek",
+    "geleken",
+    "gelijkt"
+   ],
+   1,
+   "lijken – leek – leken – geleken (heb)"
+  ],
+  [
+   "l2",
+   "Verleden tijd enkelvoud van ‘lopen’?",
+   [
+    "liep",
+    "loopte",
+    "gelopen"
+   ],
+   0,
+   "lopen – liep – liepen – gelopen (ben/heb)"
+  ],
+  [
+   "l2",
+   "Voltooid deelwoord van ‘meten’?",
+   [
+    "gemeet",
+    "mat",
+    "gemeten"
+   ],
+   2,
+   "meten – mat – maten – gemeten (heb)"
+  ],
+  [
+   "l2",
+   "Verleden tijd enkelvoud van ‘moeten’?",
+   [
+    "gemoeten",
+    "moest",
+    "moette"
+   ],
+   1,
+   "moeten – moest – moesten – gemoeten (heb)"
+  ],
+  [
+   "l2",
+   "Voltooid deelwoord van ‘mogen’?",
+   [
+    "gemogen",
+    "gemoogd",
+    "mocht"
+   ],
+   0,
+   "mogen – mocht – mochten – gemogen (heb)"
+  ],
+  [
+   "l2",
+   "Verleden tijd enkelvoud van ‘nemen’?",
+   [
+    "neemde",
+    "genomen",
+    "nam"
+   ],
+   2,
+   "nemen – nam – namen – genomen (heb)"
+  ],
+  [
+   "l2",
+   "Voltooid deelwoord van ‘ontbijten’?",
+   [
+    "ontbeet",
+    "ontbeten",
+    "ontbijt"
+   ],
+   1,
+   "ontbijten – ontbeet – ontbeten – ontbeten (heb)"
+  ],
+  [
+   "l2",
+   "Verleden tijd enkelvoud van ‘ontwerpen’?",
+   [
+    "ontwierp",
+    "ontwerpte",
+    "ontworpen"
+   ],
+   0,
+   "ontwerpen – ontwierp – ontwierpen – ontworpen (heb)"
+  ],
+  [
+   "l2",
+   "Voltooid deelwoord van ‘overlijden’?",
+   [
+    "geoverlijd",
+    "overleed",
+    "overleden"
+   ],
+   2,
+   "overlijden – overleed – overleden – overleden (ben)"
+  ],
+  [
+   "l3",
+   "Voltooid deelwoord van ‘raden’?",
+   [
+    "geraden",
+    "geraad",
+    "raadde"
+   ],
+   0,
+   "raden – raadde – raadden – geraden (heb)"
+  ],
+  [
+   "l3",
+   "Verleden tijd enkelvoud van ‘rijden’?",
+   [
+    "rijdde",
+    "gereden",
+    "reed"
+   ],
+   2,
+   "rijden – reed – reden – gereden (ben/heb)"
+  ],
+  [
+   "l3",
+   "Voltooid deelwoord van ‘roepen’?",
+   [
+    "riep",
+    "geroepen",
+    "geroept"
+   ],
+   1,
+   "roepen – riep – riepen – geroepen (heb)"
+  ],
+  [
+   "l3",
+   "Verleden tijd enkelvoud van ‘ruiken’?",
+   [
+    "rook",
+    "ruikte",
+    "geroken"
+   ],
+   0,
+   "ruiken – rook – roken – geroken (heb)"
+  ],
+  [
+   "l3",
+   "Voltooid deelwoord van ‘scheiden’?",
+   [
+    "gescheid",
+    "scheidde",
+    "gescheiden"
+   ],
+   2,
+   "scheiden – scheidde – scheidden – gescheiden (ben/heb)"
+  ],
+  [
+   "l3",
+   "Verleden tijd enkelvoud van ‘schelden’?",
+   [
+    "gescholden",
+    "schold",
+    "scheldde"
+   ],
+   1,
+   "schelden – schold – scholden – gescholden (heb)"
+  ],
+  [
+   "l3",
+   "Voltooid deelwoord van ‘schenken’?",
+   [
+    "geschonken",
+    "geschenkt",
+    "schonk"
+   ],
+   0,
+   "schenken – schonk – schonken – geschonken (heb)"
+  ],
+  [
+   "l3",
+   "Verleden tijd enkelvoud van ‘scheren’?",
+   [
+    "scheerde",
+    "geschoren",
+    "schoor"
+   ],
+   2,
+   "scheren – schoor – schoren – geschoren (heb)"
+  ],
+  [
+   "l3",
+   "Voltooid deelwoord van ‘schieten’?",
+   [
+    "schoot",
+    "geschoten",
+    "geschiet"
+   ],
+   1,
+   "schieten – schoot – schoten – geschoten (heb)"
+  ],
+  [
+   "l3",
+   "Verleden tijd enkelvoud van ‘schijnen’?",
+   [
+    "scheen",
+    "schijde",
+    "geschenen"
+   ],
+   0,
+   "schijnen – scheen – schenen – geschenen (heb)"
+  ],
+  [
+   "l3",
+   "Voltooid deelwoord van ‘schrijven’?",
+   [
+    "geschrijft",
+    "schreef",
+    "geschreven"
+   ],
+   2,
+   "schrijven – schreef – schreven – geschreven (heb)"
+  ],
+  [
+   "l3",
+   "Verleden tijd enkelvoud van ‘schrikken’?",
+   [
+    "geschrokken",
+    "schrok",
+    "schrikte"
+   ],
+   1,
+   "schrikken – schrok – schrokken – geschrokken (ben)"
+  ],
+  [
+   "l3",
+   "Voltooid deelwoord van ‘schuiven’?",
+   [
+    "geschoven",
+    "geschuift",
+    "schoof"
+   ],
+   0,
+   "schuiven – schoof – schoven – geschoven (ben/heb)"
+  ],
+  [
+   "l3",
+   "Verleden tijd enkelvoud van ‘slaan’?",
+   [
+    "slaade",
+    "geslagen",
+    "sloeg"
+   ],
+   2,
+   "slaan – sloeg – sloegen – geslagen (heb)"
+  ],
+  [
+   "l3",
+   "Voltooid deelwoord van ‘slapen’?",
+   [
+    "sliep",
+    "geslapen",
+    "geslaapt"
+   ],
+   1,
+   "slapen – sliep – sliepen – geslapen (heb)"
+  ],
+  [
+   "l3",
+   "Verleden tijd enkelvoud van ‘slijpen’?",
+   [
+    "sleep",
+    "slijpte",
+    "geslepen"
+   ],
+   0,
+   "slijpen – sleep – slepen – geslepen (heb)"
+  ],
+  [
+   "l3",
+   "Voltooid deelwoord van ‘sluipen’?",
+   [
+    "gesluipt",
+    "sloop",
+    "geslopen"
+   ],
+   2,
+   "sluipen – sloop – slopen – geslopen (ben)"
+  ],
+  [
+   "l3",
+   "Verleden tijd enkelvoud van ‘sluiten’?",
+   [
+    "gesloten",
+    "sloot",
+    "sluitte"
+   ],
+   1,
+   "sluiten – sloot – sloten – gesloten (heb)"
+  ],
+  [
+   "l3",
+   "Voltooid deelwoord van ‘smelten’?",
+   [
+    "gesmolten",
+    "gesmelt",
+    "smolt"
+   ],
+   0,
+   "smelten – smolt – smolten – gesmolten (heb)"
+  ],
+  [
+   "l3",
+   "Verleden tijd enkelvoud van ‘snijden’?",
+   [
+    "snijdde",
+    "gesneden",
+    "sneed"
+   ],
+   2,
+   "snijden – sneed – sneden – gesneden (heb)"
+  ],
+  [
+   "l3",
+   "Voltooid deelwoord van ‘snuiten’?",
+   [
+    "snoot",
+    "gesnoten",
+    "gesnuit"
+   ],
+   1,
+   "snuiten – snoot – snoten – gesnoten (heb)"
+  ],
+  [
+   "l3",
+   "Verleden tijd enkelvoud van ‘snuiven’?",
+   [
+    "snoof",
+    "snuifte",
+    "gesnoven"
+   ],
+   0,
+   "snuiven – snoof – snoven – gesnoven (heb)"
+  ],
+  [
+   "l3",
+   "Voltooid deelwoord van ‘spijten’?",
+   [
+    "gespijt",
+    "speet",
+    "gespeten"
+   ],
+   2,
+   "spijten – speet (het) – – – gespeten (heeft)"
+  ],
+  [
+   "l3",
+   "Verleden tijd enkelvoud van ‘spreken’?",
+   [
+    "gesproken",
+    "sprak",
+    "spreekte"
+   ],
+   1,
+   "spreken – sprak – spraken – gesproken (heb)"
+  ],
+  [
+   "l3",
+   "Voltooid deelwoord van ‘springen’?",
+   [
+    "gesprongen",
+    "gespringd",
+    "sprong"
+   ],
+   0,
+   "springen – sprong – sprongen – gesprongen (ben/heb)"
+  ],
+  [
+   "l3",
+   "Verleden tijd enkelvoud van ‘spuiten’?",
+   [
+    "spuitte",
+    "gespoten",
+    "spoot"
+   ],
+   2,
+   "spuiten – spoot – spoten – gespoten (heb)"
+  ],
+  [
+   "l3",
+   "Voltooid deelwoord van ‘staan’?",
+   [
+    "stond",
+    "gestaan",
+    "gestaad"
+   ],
+   1,
+   "staan – stond – stonden – gestaan (heb)"
+  ],
+  [
+   "l3",
+   "Verleden tijd enkelvoud van ‘steken’?",
+   [
+    "stak",
+    "steekte",
+    "gestoken"
+   ],
+   0,
+   "steken – stak – staken – gestoken (heb)"
+  ],
+  [
+   "l3",
+   "Voltooid deelwoord van ‘stelen’?",
+   [
+    "gesteeld",
+    "stal",
+    "gestolen"
+   ],
+   2,
+   "stelen – stal – stalen – gestolen (heb)"
+  ],
+  [
+   "l3",
+   "Verleden tijd enkelvoud van ‘sterven’?",
+   [
+    "gestorven",
+    "stierf",
+    "sterfte"
+   ],
+   1,
+   "sterven – stierf – stierven – gestorven (ben)"
+  ],
+  [
+   "l3",
+   "Voltooid deelwoord van ‘stijgen’?",
+   [
+    "gestegen",
+    "gestijgd",
+    "steeg"
+   ],
+   0,
+   "stijgen – steeg – stegen – gestegen (ben)"
+  ],
+  [
+   "l3",
+   "Verleden tijd enkelvoud van ‘stinken’?",
+   [
+    "stinkte",
+    "gestonken",
+    "stonk"
+   ],
+   2,
+   "stinken – stonk – stonken – gestonken (heb)"
+  ],
+  [
+   "l3",
+   "Voltooid deelwoord van ‘strijden’?",
+   [
+    "streed",
+    "gestreden",
+    "gestrijd"
+   ],
+   1,
+   "strijden – streed – streden – gestreden (heb)"
+  ],
+  [
+   "l3",
+   "Verleden tijd enkelvoud van ‘strijken’?",
+   [
+    "streek",
+    "strijkte",
+    "gestreken"
+   ],
+   0,
+   "strijken – streek – streken – gestreken (heb)"
+  ],
+  [
+   "l4",
+   "Voltooid deelwoord van ‘trekken’?",
+   [
+    "getrekt",
+    "trok",
+    "getrokken"
+   ],
+   2,
+   "trekken – trok – trokken – getrokken (ben/heb)"
+  ],
+  [
+   "l4",
+   "Verleden tijd enkelvoud van ‘vallen’?",
+   [
+    "gevallen",
+    "viel",
+    "valde"
+   ],
+   1,
+   "vallen – viel – vielen – gevallen (ben)"
+  ],
+  [
+   "l4",
+   "Voltooid deelwoord van ‘vangen’?",
+   [
+    "gevangen",
+    "gevangd",
+    "ving"
+   ],
+   0,
+   "vangen – ving – vingen – gevangen (heb)"
+  ],
+  [
+   "l4",
+   "Verleden tijd enkelvoud van ‘varen’?",
+   [
+    "vaarde",
+    "gevaren",
+    "voer"
+   ],
+   2,
+   "varen – voer – voeren – gevaren (ben/heb)"
+  ],
+  [
+   "l4",
+   "Voltooid deelwoord van ‘vechten’?",
+   [
+    "vocht",
+    "gevochten",
+    "gevecht"
+   ],
+   1,
+   "vechten – vocht – vochten – gevochten (heb)"
+  ],
+  [
+   "l4",
+   "Verleden tijd enkelvoud van ‘verbieden’?",
+   [
+    "verbood",
+    "verbiedde",
+    "verboden"
+   ],
+   0,
+   "verbieden – verbood – verboden – verboden (heb)"
+  ],
+  [
+   "l4",
+   "Voltooid deelwoord van ‘verdwijnen’?",
+   [
+    "verdwijd",
+    "verdween",
+    "verdwenen"
+   ],
+   2,
+   "verdwijnen – verdween – verdwenen – verdwenen (ben)"
+  ],
+  [
+   "l4",
+   "Verleden tijd enkelvoud van ‘vergelijken’?",
+   [
+    "vergeleken",
+    "vergeleek",
+    "vergelijkte"
+   ],
+   1,
+   "vergelijken – vergeleek – vergeleken – vergeleken (heb)"
+  ],
+  [
+   "l4",
+   "Voltooid deelwoord van ‘vergeten’?",
+   [
+    "vergeten",
+    "vergeet",
+    "vergat"
+   ],
+   0,
+   "vergeten – vergat – vergaten – vergeten (ben/heb)"
+  ],
+  [
+   "l4",
+   "Verleden tijd enkelvoud van ‘verliezen’?",
+   [
+    "verlieste",
+    "verloren",
+    "verloor"
+   ],
+   2,
+   "verliezen – verloor – verloren – verloren (ben/heb)"
+  ],
+  [
+   "l4",
+   "Voltooid deelwoord van ‘vermijden’?",
+   [
+    "vermeed",
+    "vermeden",
+    "vermijd"
+   ],
+   1,
+   "vermijden – vermeed – vermeden – vermeden (heb)"
+  ],
+  [
+   "l4",
+   "Voltooid deelwoord van ‘verraden’?",
+   [
+    "verraad",
+    "verraadde",
+    "verraden"
+   ],
+   2,
+   "verraden – verraadde – verraadden – verraden (heb)"
+  ],
+  [
+   "l4",
+   "Verleden tijd enkelvoud van ‘vertrekken’?",
+   [
+    "vertrokken",
+    "vertrok",
+    "vertrekte"
+   ],
+   1,
+   "vertrekken – vertrok – vertrokken – vertrokken (ben)"
+  ],
+  [
+   "l4",
+   "Voltooid deelwoord van ‘verwijten’?",
+   [
+    "verweten",
+    "verwijt",
+    "verweet"
+   ],
+   0,
+   "verwijten – verweet – verweten – verweten (heb)"
+  ],
+  [
+   "l4",
+   "Verleden tijd enkelvoud van ‘verzinnen’?",
+   [
+    "verzinde",
+    "verzonnen",
+    "verzon"
+   ],
+   2,
+   "verzinnen – verzon – verzonnen – verzonnen (heb)"
+  ],
+  [
+   "l4",
+   "Voltooid deelwoord van ‘vinden’?",
+   [
+    "vond",
+    "gevonden",
+    "gevind"
+   ],
+   1,
+   "vinden – vond – vonden – gevonden (heb)"
+  ],
+  [
+   "l4",
+   "Verleden tijd enkelvoud van ‘vliegen’?",
+   [
+    "vloog",
+    "vliegde",
+    "gevlogen"
+   ],
+   0,
+   "vliegen – vloog – vlogen – gevlogen (ben/heb)"
+  ],
+  [
+   "l4",
+   "Voltooid deelwoord van ‘vouwen’?",
+   [
+    "gevouwd",
+    "vouwde",
+    "gevouwen"
+   ],
+   2,
+   "vouwen – vouwde – vouwden – gevouwen (heb)"
+  ],
+  [
+   "l4",
+   "Verleden tijd enkelvoud van ‘vragen’?",
+   [
+    "gevraagd",
+    "vroeg",
+    "vraagde"
+   ],
+   1,
+   "vragen – vroeg – vroegen – gevraagd (heb)"
+  ],
+  [
+   "l4",
+   "Voltooid deelwoord van ‘vriezen’?",
+   [
+    "gevroren",
+    "gevriest",
+    "vroor"
+   ],
+   0,
+   "vriezen – vroor (het) – – – gevroren (heeft)"
+  ],
+  [
+   "l4",
+   "Voltooid deelwoord van ‘wassen’?",
+   [
+    "waste",
+    "gewassen",
+    "gewast"
+   ],
+   1,
+   "wassen – waste – wasten – gewassen (ben/heb)"
+  ],
+  [
+   "l4",
+   "Verleden tijd enkelvoud van ‘wegen’?",
+   [
+    "woog",
+    "weegde",
+    "gewogen"
+   ],
+   0,
+   "wegen – woog – wogen – gewogen (heb)"
+  ],
+  [
+   "l4",
+   "Voltooid deelwoord van ‘werpen’?",
+   [
+    "gewerpt",
+    "wierp",
+    "geworpen"
+   ],
+   2,
+   "werpen – wierp – wierpen – geworpen (heb)"
+  ],
+  [
+   "l4",
+   "Verleden tijd enkelvoud van ‘weten’?",
+   [
+    "geweten",
+    "wist",
+    "weette"
+   ],
+   1,
+   "weten – wist – wisten – geweten (heb)"
+  ],
+  [
+   "l4",
+   "Voltooid deelwoord van ‘wijzen’?",
+   [
+    "gewezen",
+    "gewijst",
+    "wees"
+   ],
+   0,
+   "wijzen – wees – wezen – gewezen (heb)"
+  ],
+  [
+   "l4",
+   "Verleden tijd enkelvoud van ‘winnen’?",
+   [
+    "won",
+    "winde",
+    "gewonnen"
+   ],
+   0,
+   "winnen – won – wonnen – gewonnen (heb)"
+  ],
+  [
+   "l4",
+   "Voltooid deelwoord van ‘worden’?",
+   [
+    "geword",
+    "werd",
+    "geworden"
+   ],
+   2,
+   "worden – werd – werden – geworden (ben)"
+  ],
+  [
+   "l4",
+   "Verleden tijd enkelvoud van ‘wrijven’?",
+   [
+    "gewreven",
+    "wreef",
+    "wrijfte"
+   ],
+   1,
+   "wrijven – wreef – wreven – gewreven (heb)"
+  ],
+  [
+   "l4",
+   "Verleden tijd enkelvoud van ‘zenden’?",
+   [
+    "zendde",
+    "gezonden",
+    "zond"
+   ],
+   2,
+   "zenden – zond – zonden – gezonden (heb)"
+  ],
+  [
+   "l4",
+   "Voltooid deelwoord van ‘zien’?",
+   [
+    "zag",
+    "gezien",
+    "gezid"
+   ],
+   1,
+   "zien – zag – zagen – gezien (heb)"
+  ],
+  [
+   "l4",
+   "Verleden tijd enkelvoud van ‘zijn’?",
+   [
+    "was",
+    "zijde",
+    "geweest"
+   ],
+   0,
+   "zijn – was – waren – geweest (ben)"
+  ],
+  [
+   "l4",
+   "Voltooid deelwoord van ‘zingen’?",
+   [
+    "gezingd",
+    "zong",
+    "gezongen"
+   ],
+   2,
+   "zingen – zong – zongen – gezongen (heb)"
+  ],
+  [
+   "l4",
+   "Verleden tijd enkelvoud van ‘zinken’?",
+   [
+    "gezonken",
+    "zonk",
+    "zinkte"
+   ],
+   1,
+   "zinken – zonk – zonken – gezonken (ben)"
+  ],
+  [
+   "l4",
+   "Voltooid deelwoord van ‘zitten’?",
+   [
+    "gezeten",
+    "gezit",
+    "zat"
+   ],
+   0,
+   "zitten – zat – zaten – gezeten (heb)"
+  ],
+  [
+   "l4",
+   "Verleden tijd enkelvoud van ‘zoeken’?",
+   [
+    "zoekte",
+    "gezocht",
+    "zocht"
+   ],
+   2,
+   "zoeken – zocht – zochten – gezocht (heb)"
+  ],
+  [
+   "l4",
+   "Voltooid deelwoord van ‘zuigen’?",
+   [
+    "zoog",
+    "gezogen",
+    "gezuigd"
+   ],
+   1,
+   "zuigen – zoog – zogen – gezogen (heb)"
+  ],
+  [
+   "l4",
+   "Verleden tijd enkelvoud van ‘zwemmen’?",
+   [
+    "gezwommen",
+    "zwom",
+    "zwemde"
+   ],
+   1,
+   "zwemmen – zwom – zwommen – gezwommen (ben/heb)"
+  ],
+  [
+   "l4",
+   "Voltooid deelwoord van ‘zwijgen’?",
+   [
+    "gezwegen",
+    "gezwijgd",
+    "zweeg"
+   ],
+   0,
+   "zwijgen – zweeg – zwegen – gezwegen (heb)"
+  ]
+ ],
+ "gaten": [
+  {
+   "id": "n3-g-l1",
+   "les": "l1",
+   "titel": "Vul de vormen aan (reeks 1)",
+   "tekst": "bederven: {bedierf} – bedierven – {bedorven} · bevallen: {beviel} – bevielen – {bevallen} · bieden: {bood} – boden – {geboden} · blijken: {bleek} – bleken – {gebleken}",
+   "extra": [
+    "bederfte",
+    "bevalde",
+    "biedde"
+   ]
+  },
+  {
+   "id": "n3-g-l2",
+   "les": "l2",
+   "titel": "Vul de vormen aan (reeks 2)",
+   "tekst": "hebben: {had} – hadden – {gehad} · kiezen: {koos} – kozen – {gekozen} · knijpen: {kneep} – knepen – {geknepen} · krimpen: {kromp} – krompen – {gekrompen}",
+   "extra": [
+    "hebde",
+    "kieste",
+    "knijpte"
+   ]
+  },
+  {
+   "id": "n3-g-l3",
+   "les": "l3",
+   "titel": "Vul de vormen aan (reeks 3)",
+   "tekst": "rijden: {reed} – reden – {gereden} · schelden: {schold} – scholden – {gescholden} · schijnen: {scheen} – schenen – {geschenen} · slaan: {sloeg} – sloegen – {geslagen}",
+   "extra": [
+    "rijdde",
+    "scheldde",
+    "schijde"
+   ]
+  },
+  {
+   "id": "n3-g-l4",
+   "les": "l4",
+   "titel": "Vul de vormen aan (reeks 4)",
+   "tekst": "vallen: {viel} – vielen – {gevallen} · verbieden: {verbood} – verboden – {verboden} · verliezen: {verloor} – verloren – {verloren} · verwijten: {verweet} – verweten – {verweten}",
+   "extra": [
+    "valde",
+    "verbiedde",
+    "verlieste"
+   ]
+  }
+ ]
+}];
+
+/* =====================================================================
+   APP
+   ===================================================================== */
+const app = document.getElementById("app");
+const KEY = "nederlands-oefenen-v1";
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { store = {}; }
+function initStore(){ store.best = store.best || {}; store.known = store.known || {}; store.days = store.days || {}; store.log = store.log || []; store.err = store.err || {}; }
+initStore();
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+function saveBest(id, pct){ store.best[id] = Math.max(store.best[id] || 0, pct); save(); }
+
+/* ---- bijhouden voor het overzicht ---- */
+const DOW = ["zo","ma","di","wo","do","vr","za"];
+const pad2 = n => String(n).padStart(2, "0");
+const dayKey = t => { const d = new Date(t); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); };
+const keyDate = k => new Date(k + "T12:00:00");
+function lastKeys(n){ const d = new Date(); d.setHours(12, 0, 0, 0); const out = []; for (let i = 0; i < n; i++) { out.push(dayKey(d)); d.setDate(d.getDate() - 1); } return out.reverse(); }
+function fmtDur(ms){ const m = Math.round(ms / 60000); if (ms > 0 && m < 1) return "< 1 min"; return m < 60 ? m + " min" : Math.floor(m / 60) + " u " + (m % 60) + " min"; }
+function fmtDate(t, time){ const d = new Date(t); let s = DOW[d.getDay()] + " " + d.getDate() + " " + d.toLocaleDateString("nl-BE", {month:"short"}).replace(".", ""); if (time) s += ", " + pad2(d.getHours()) + ":" + pad2(d.getMinutes()); return s; }
+let cur = null, lastT = 0;
+// start van een oefenbeurt
+function begin(type, titel, lesId){
+  const now = Date.now();
+  cur = {t0:now, t1:now, h:H.id, type, titel, les:lesId, ms:0, a:0, ok:0, pct:null};
+  store.log = store.log.filter(r => r.a > 0);
+  store.log.unshift(cur); store.log = store.log.slice(0, 80); lastT = now; save();
+}
+// één antwoord: telt tijd (max. 90 s per antwoord) en houdt fouten bij
+function rec(key, label, juist, ok){
+  const now = Date.now(), dt = Math.min(Math.max(now - (lastT || now), 0), 90000); lastT = now;
+  const dk = dayKey(now), d = store.days[dk] = store.days[dk] || {ms:0, a:0, ok:0};
+  d.ms += dt; d.a++; if (ok) d.ok++;
+  if (cur) { cur.ms += dt; cur.a++; if (ok) cur.ok++; cur.t1 = now; }
+  const k = H.id + "|" + key, e = store.err[k] = store.err[k] || {r:0, w:0};
+  e.label = label; e.juist = juist; if (ok) e.r++; else e.w++; e.l = ok ? 1 : 0;
+  save();
+}
+function endRun(pct){ if (cur) { cur.pct = pct; cur.fin = true; save(); } }
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+// Normaliseer data
+HOOFDSTUKKEN.forEach(H => {
+  H.kaarten = H.kaarten.map(([les, t, v, a]) => ({les, t, v, a, id: H.id + "|" + v}));
+  H.mc = H.mc.map(([les, v, o, a, u]) => ({les, v, o, a, u}));
+  H.sorteer.forEach(s => s.items = s.items.map(([t, k], i) => ({t, k, i})));
+});
+
+let H = HOOFDSTUKKEN.find(h => h.id === store.hfd) || HOOFDSTUKKEN[0];
+let les = "alle";
+let act = {};
+const inItem = x => les === "alle" || x.les === les;
+const inSet = s => les === "alle" || s.les === les;
+const lesNaam = id => id === "mix" ? "Hele deel" : (H.lessen.find(l => l.id === id) || {}).kort || "";
+
+app.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]");
+  if (!el || el.disabled) return;
+  const f = act[el.dataset.act];
+  if (f) f(el.dataset, el);
+});
+app.addEventListener("dragstart", e => { const el = e.target.closest("[data-drag]"); if (el && act.dragstart) act.dragstart(el.dataset); });
+app.addEventListener("dragover", e => { if (e.target.closest("[data-drop]")) e.preventDefault(); });
+app.addEventListener("drop", e => { const el = e.target.closest("[data-drop]"); if (el && act.drop) { e.preventDefault(); act.drop(el.dataset); } });
+document.addEventListener("keydown", e => { if (act.key) act.key(e); });
+
+function view(html, scroll){ app.innerHTML = html; if (scroll) window.scrollTo(0, 0); }
+function shell(title, sub, body){
+  return `<header class="bar"><button class="back" data-act="back" aria-label="Terug">← Terug</button><div><h1>${esc(title)}</h1>${sub ? `<p class="sub">${esc(sub)}</p>` : ""}</div></header>${body}`;
+}
+function badge(id){
+  const b = store.best[id];
+  if (b === undefined) return `<span class="badge">nieuw</span>`;
+  return `<span class="badge ${b >= 90 ? "ok" : "mid"}">${b === 100 ? "★ " : ""}${b}%</span>`;
+}
+
+const TYPES = [
+  {id:"kaarten", naam:"Flashcards", ico:"🃏", uitleg:"Begrippen, personen en jaartallen"},
+  {id:"sorteer", naam:"Sorteren", ico:"🗂️", uitleg:"Leg elk kaartje in de juiste kolom"},
+  {id:"volgorde", naam:"Volgorde", ico:"🔢", uitleg:"Zet in de juiste volgorde"},
+  {id:"verbind", naam:"Verbinden", ico:"🔗", uitleg:"Zoek wat bij elkaar hoort"},
+  {id:"mc", naam:"Meerkeuze", ico:"✅", uitleg:"Kies het juiste antwoord, met uitleg"},
+  {id:"gaten", naam:"Gatentekst", ico:"✏️", uitleg:"Vul de kernwoorden in"},
+  {id:"toets", naam:"Mini-toets", ico:"🎯", uitleg:"10 vragen door elkaar, met score"}
+];
+
+/* ---------------- HOME ---------------- */
+function home(){
+  const chips = [["alle","Alles"], ...H.lessen.map(l => [l.id, l.kort])]
+    .map(([id, n]) => `<button class="chip ${les === id ? "on" : ""}" data-act="les" data-id="${id}">${esc(n)}</button>`).join("");
+  const tiles = TYPES.filter(T => ["kaarten","mc","toets"].includes(T.id) || H[T.id].length).map(T => {
+    let meta = "", prog = "";
+    if (T.id === "kaarten") {
+      const c = H.kaarten.filter(inItem); const k = c.filter(x => store.known[x.id]).length;
+      meta = `${c.length} kaarten`; prog = `${k}/${c.length} gekend`;
+    } else if (T.id === "mc") {
+      const n = H.mc.filter(inItem).length; meta = `${n} vragen`;
+      const b = store.best["mc|" + H.id + "|" + les]; prog = b !== undefined ? `beste: ${b}%` : "";
+    } else if (T.id === "toets") {
+      meta = "alles door elkaar"; const b = store.best["toets|" + H.id + "|" + les]; prog = b !== undefined ? `beste: ${b}%` : "";
+    } else {
+      const s = H[T.id].filter(inSet); const d = s.filter(x => store.best[x.id] !== undefined).length;
+      meta = `${s.length} oefeningen`; prog = `${d}/${s.length} gedaan`;
+    }
+    return `<button class="tile" data-act="open" data-type="${T.id}"><span class="ico">${T.ico}</span><b>${T.naam}</b><span class="meta">${T.uitleg} · ${meta}</span>${prog ? `<span class="prog">${prog}</span>` : ""}</button>`;
+  }).join("");
+  const seg = HOOFDSTUKKEN.length > 1
+    ? `<div class="seg" role="tablist" aria-label="Hoofdstuk">${HOOFDSTUKKEN.map(h => { const [code, naam] = h.titel.split(" – "); return `<button class="${h === H ? "on" : ""}" data-act="hfd" data-id="${h.id}" role="tab" aria-selected="${h === H}"><b>${esc(code)}</b><small>${esc(naam || "")}</small></button>`; }).join("")}</div>` : "";
+  view(`<div class="top"><div><h1>Nederlands oefenen</h1><p class="sub">${esc(H.titel)}</p></div></div>
+    ${seg}<div class="chips">${chips}</div><div class="tiles">${tiles}</div>
+    <footer><span>Je vooruitgang wordt bewaard op dit toestel.</span><span class="links"><button data-act="stats">Overzicht</button><button data-act="reset">Vooruitgang wissen</button></span></footer>`, true);
+  act = {
+    hfd: d => { H = HOOFDSTUKKEN.find(h => h.id === d.id); store.hfd = H.id; save(); les = "alle"; home(); },
+    les: d => { les = d.id; home(); },
+    open: d => {
+      if (d.type === "kaarten") return kaarten();
+      if (d.type === "mc") return meerkeuze();
+      if (d.type === "toets") return toets();
+      setList(d.type);
+    },
+    stats: overzicht,
+    reset: () => { if (confirm("Alle vooruitgang wissen?")) { store = {}; initStore(); cur = null; save(); home(); } }
+  };
+}
+
+/* ---------------- OVERZICHT ---------------- */
+function overzicht(){
+  const sum = keys => keys.reduce((o, k) => { const d = store.days[k]; if (d && d.a) { o.ms += d.ms; o.a += d.a; o.ok += d.ok; o.n++; } return o; }, {ms:0, a:0, ok:0, n:0});
+  const today = sum([dayKey(Date.now())]), week = sum(lastKeys(7)), all = sum(Object.keys(store.days));
+  const tile = (k, o, extra) => `<div class="ktile"><div class="k">${k}</div><div class="v">${fmtDur(o.ms)}</div><div class="s">${o.a} antwoord${o.a === 1 ? "" : "en"}${extra ? "<br>" + extra : ""}</div></div>`;
+  const ks = lastKeys(14), vals = ks.map(k => store.days[k] || {ms:0, a:0, ok:0});
+  const top = Math.max(10, Math.ceil(Math.max(0, ...vals.map(v => v.ms / 60000)) / 10) * 10);
+  const bars = ks.map((k, i) => { const m = vals[i].ms / 60000; return `<button class="b ${m ? "" : "zero"}" data-act="dag" data-i="${i}" aria-label="${fmtDate(keyDate(k))}: ${fmtDur(vals[i].ms)}"><i style="height:${m ? Math.max(3, 100 * m / top) + "%" : "2px"}"></i></button>`; }).join("");
+  const days = ks.map((k, i) => `<span class="${i === 13 ? "today" : ""}">${DOW[keyDate(k).getDay()]}</span>`).join("");
+  const readout = i => { const v = vals[i]; return `<b>${i === 13 ? "Vandaag" : fmtDate(keyDate(ks[i]))}</b> · ` + (v.a ? `${fmtDur(v.ms)} · ${v.a} antwoorden · ${Math.round(100 * v.ok / v.a)}% juist` : "niet geoefend"); };
+
+  // per les
+  const setTypes = ["sorteer", "volgorde", "verbind", "gaten"];
+  const lessen = HOOFDSTUKKEN.map(HC => `<li class="hchap">${esc(HC.titel)}</li>` + HC.lessen.concat([{id:"mix", kort:"Hele deel"}]).map(L => {
+    const cs = HC.kaarten.filter(k => k.les === L.id), known = cs.filter(k => store.known[k.id]).length;
+    const sets = setTypes.flatMap(t => HC[t].filter(s => s.les === L.id));
+    const done = sets.filter(s => store.best[s.id] !== undefined);
+    const avg = done.length ? Math.round(done.reduce((a, s) => a + store.best[s.id], 0) / done.length) : null;
+    const sk = L.id === "mix" ? "alle" : L.id;
+    const mc = store.best["mc|" + HC.id + "|" + sk], tt = store.best["toets|" + HC.id + "|" + sk];
+    const pct = (cs.length ? known / cs.length : 0) * 50 + (sets.length ? done.length / sets.length : 0) * 50;
+    const lines = [];
+    if (cs.length) lines.push(`Flashcards: <b>${known}/${cs.length}</b> gekend`);
+    if (sets.length) lines.push(`Oefeningen: <b>${done.length}/${sets.length}</b> gedaan${avg !== null ? ` · gemiddeld ${avg}%` : ""}`);
+    lines.push(`Meerkeuze${L.id === "mix" ? " (alles)" : ""}: ${mc !== undefined ? `<b>${mc}%</b>` : "—"} · Mini-toets${L.id === "mix" ? " (alles)" : ""}: ${tt !== undefined ? `<b>${tt}%</b>` : "—"}`);
+    return `<li><div class="t1"><span>${esc(L.kort)}</span><b>${Math.round(pct)}%</b></div><div class="track"><i style="width:${pct}%"></i></div><div class="t2">${lines.join("<br>")}</div></li>`;
+  }).join("")).join("");
+
+  // oefenbeurten
+  const runs = store.log.filter(r => r.a > 0).slice(0, 40).map(r => {
+    const status = r.fin ? `<span class="badge ${r.pct >= 90 ? "ok" : "mid"}">${r.pct}%</span>`
+      : r.type === "Flashcards" ? `<span class="badge">${r.ok}/${r.a} gekend</span>` : `<span class="badge">gestopt</span>`;
+    return `<li><div class="r1"><b>${fmtDate(r.t0, true)}</b><span>${fmtDur(r.ms)} · ${r.a} antw.</span></div><div class="r2">${esc((r.h || "").toUpperCase())} · ${esc(r.type)} · ${esc(r.titel)}</div><div class="r3">${status}</div></li>`;
+  }).join("") || `<li class="empty">Nog niets geoefend op dit toestel.</li>`;
+
+  // moeilijkst
+  const ratio = e => e.w / (e.r + e.w);
+  const hard = Object.entries(store.err).filter(([k, e]) => e.w > 0)
+    .sort((a, b) => b[1].w - a[1].w || ratio(b[1]) - ratio(a[1])).slice(0, 15).map(([k, e]) =>
+      `<li><div><span class="hl"><small style="color:var(--muted)">${esc(k.split("|")[0].toUpperCase())}</small> ${esc(e.label)}</span><span class="hj">➜ ${esc(e.juist)}</span></div><span class="x">${e.w}× fout<small>${e.r}× juist${e.l === 1 ? " · laatst juist" : " · laatst fout"}</small></span></li>`).join("")
+    || `<li class="empty">Nog geen fouten.</li>`;
+
+  view(shell("Overzicht", "Alle delen", `
+    <div class="box"><h2>Oefentijd</h2><div class="ktiles">${tile("Vandaag", today, "")}${tile("7 dagen", week, `${week.n} dag${week.n === 1 ? "" : "en"} geoefend`)}${tile("Totaal", all, all.a ? `${Math.round(100 * all.ok / all.a)}% juist` : "")}</div>
+      <div class="read" id="k-read">${readout(13)}</div>
+      <div class="plot"><span class="ytop">${top} min</span><div class="bars">${bars}</div></div><div class="days">${days}</div>
+      <p class="note">Minuten per dag, laatste 14 dagen. Tik op een dag voor details. Alleen actieve tijd telt: per antwoord maximaal anderhalve minuut.</p></div>
+    <div class="box"><h2>Per les</h2><ul class="tlist">${lessen}</ul><p class="note">Gekend = bij de flashcards de laatste keer ‘Kende ik’. Percentage = helft flashcards, helft oefeningen gedaan.</p></div>
+    <div class="box"><h2>Oefenbeurten</h2><ul class="rlist">${runs}</ul></div>
+    <div class="box"><h2>Wat nog moeilijk is</h2><ul class="hard">${hard}</ul></div>
+    <p class="note center">Deze gegevens staan alleen op dit toestel, in deze browser.</p>`), true);
+  act = { back: home, dag: d => { app.querySelector("#k-read").innerHTML = readout(+d.i); app.querySelectorAll(".bars .b").forEach(b => b.classList.toggle("sel", b.dataset.i === d.i)); } };
+}
+
+/* ---------------- LIJST VAN OEFENINGEN ---------------- */
+function setList(type){
+  const T = TYPES.find(t => t.id === type);
+  const sets = H[type].filter(inSet);
+  const items = sets.map(s => `<button class="item" data-act="start" data-id="${s.id}"><span><b>${esc(s.titel)}</b><small>${esc(lesNaam(s.les))}</small></span>${badge(s.id)}</button>`).join("");
+  view(shell(T.naam, T.uitleg, `<div class="list">${items || '<p class="empty">Nog geen oefeningen voor deze les.</p>'}</div>`), true);
+  const starters = {sorteer, volgorde, verbind, gaten};
+  act = { back: home, start: d => starters[type](H[type].find(s => s.id === d.id), () => setList(type)) };
+}
+
+/* ---------------- RESULTAAT ---------------- */
+function resultaat(title, pct, extra, retry, back){
+  const cls = pct >= 90 ? "ok" : pct >= 60 ? "mid" : "low";
+  const msg = pct === 100 ? "Perfect! 🎉" : pct >= 90 ? "Heel goed! 💪" : pct >= 60 ? "Goed bezig. Oefen de fouten nog eens." : "Lees dit stuk nog eens na in de leestekst en probeer opnieuw.";
+  view(shell(title, "", `<div class="result"><div class="score ${cls}">${pct}%</div><p class="msg">${msg}</p>${extra || ""}
+    <div class="row center"><button class="btn primary" data-act="retry">Opnieuw</button><button class="btn" data-act="back">Terug</button></div></div>`), true);
+  act = {retry, back};
+}
+
+/* ---------------- FLASHCARDS ---------------- */
+function kaarten(){
+  let filter = "alle", omgekeerd = false, alleenNieuw = false;
+  let queue = [], flipped = false, total = 0, gekend = 0;
+  function build(){
+    let c = H.kaarten.filter(inItem).filter(k => filter === "alle" || k.t === filter);
+    if (alleenNieuw) c = c.filter(k => !store.known[k.id]);
+    queue = shuffle(c); total = queue.length; gekend = 0; flipped = false;
+    begin("Flashcards", lesNaam(les) || "Alles", les);
+  }
+  const typeNaam = {begrip:"Begrip", persoon:"Persoon", datum:"Jaartal"};
+  function render(){
+    const fchips = [["alle","Alles"],["begrip","Begrippen"],["persoon","Personen"],["datum","Jaartallen"]]
+      .filter(([id]) => id === "alle" || H.kaarten.some(k => k.t === id))
+      .map(([id, n]) => `<button class="toggle ${filter === id ? "on" : ""}" data-act="filter" data-id="${id}">${n}</button>`).join("");
+    const opts = `<div class="opts">${fchips}<button class="toggle ${omgekeerd ? "on" : ""}" data-act="omk">⇄ Omgekeerd</button><button class="toggle ${alleenNieuw ? "on" : ""}" data-act="nieuw">Alleen nog niet gekend</button></div>`;
+    if (!queue.length) {
+      view(shell("Flashcards", lesNaam(les) || "Alles", opts + `<div class="result"><div class="score ok">${total ? "Klaar!" : "—"}</div><p class="msg">${total ? `Je hebt alle ${total} kaarten doorlopen.` : "Geen kaarten met deze keuze."}</p><div class="row center"><button class="btn primary" data-act="again">Opnieuw</button><button class="btn" data-act="back">Terug</button></div></div>`));
+      return;
+    }
+    const k = queue[0];
+    const voor = omgekeerd ? k.a : k.v, achter = omgekeerd ? k.v : k.a;
+    view(shell("Flashcards", lesNaam(les) || "Alles", opts +
+      `<div class="counter"><span>Nog ${queue.length} kaarten</span><span>✓ ${gekend} gekend</span></div>
+      <button class="flash" data-act="flip" aria-live="polite"><span class="kind">${typeNaam[k.t]}</span>
+        <div class="front">${esc(voor)}</div>${flipped ? `<div class="backside">${esc(achter)}</div>` : `<span class="hint">Tik om om te draaien (spatie)</span>`}</button>
+      ${flipped ? `<div class="row center"><button class="btn bad" data-act="nog">✗ Nog niet</button><button class="btn good" data-act="ok">✓ Kende ik</button></div>` : ""}`));
+  }
+  function answer(ok){
+    const k = queue.shift();
+    store.known[k.id] = ok; rec("k|" + k.v, k.v, k.a, ok);
+    if (ok) gekend++; else queue.splice(Math.min(3, queue.length), 0, k);
+    flipped = false; render();
+  }
+  build(); render(); window.scrollTo(0, 0);
+  act = {
+    back: home,
+    flip: () => { flipped = !flipped; render(); },
+    ok: () => answer(true), nog: () => answer(false),
+    filter: d => { filter = d.id; build(); render(); },
+    omk: () => { omgekeerd = !omgekeerd; flipped = false; render(); },
+    nieuw: () => { alleenNieuw = !alleenNieuw; build(); render(); },
+    again: () => { build(); render(); },
+    key: e => {
+      if (!queue.length) return;
+      if (e.key === " ") { e.preventDefault(); flipped = !flipped; render(); }
+      else if (flipped && e.key === "ArrowRight") answer(true);
+      else if (flipped && e.key === "ArrowLeft") answer(false);
+    }
+  };
+}
+
+/* ---------------- SORTEREN ---------------- */
+function sorteer(set, back){
+  let pool, placed, sel, fout, msg, flash;
+  function reset(){ pool = shuffle(set.items); placed = set.kolommen.map(() => []); sel = null; fout = new Set(); msg = ""; flash = null; begin("Sorteren", set.titel, set.les); }
+  function render(){
+    if (!pool.length) return finish();
+    const chips = pool.map(it => `<button class="card-chip ${sel === it.i ? "sel" : ""} ${fout.has(it.i) ? "wasbad" : ""}" draggable="true" data-drag data-act="pick" data-i="${it.i}">${esc(it.t)}</button>`).join("");
+    const cols = set.kolommen.map((k, ci) => `<button class="col ${sel !== null ? "armed" : ""} ${flash && flash.k === ci ? flash.cls : ""}" data-drop data-act="drop" data-k="${ci}"><h3>${esc(k)}</h3>${placed[ci].map(it => `<span class="card-chip placed">${esc(it.t)}</span>`).join("")}</button>`).join("");
+    view(shell(set.titel, lesNaam(set.les), `<div class="task">${esc(set.opdracht)}<br><small>Tik op een kaartje en dan op de juiste kolom (op een computer kun je ook slepen).</small></div>
+      <div class="pool">${chips}</div><div class="msg ${msg.cls || ""}">${esc(msg.t || "")}</div><div class="cols">${cols}</div>`));
+    flash = null;
+  }
+  function drop(k){
+    if (sel === null) { msg = {t:"Tik eerst op een kaartje.", cls:"bad"}; return render(); }
+    const it = pool.find(x => x.i === sel);
+    rec("s|" + set.id + "|" + it.i, it.t, set.kolommen[it.k], it.k === k);
+    if (it.k === k) { placed[k].push(it); pool = pool.filter(x => x !== it); msg = {t:"Juist! ✓", cls:"good"}; flash = {k, cls:"flash-good"}; }
+    else { fout.add(it.i); msg = {t:`Niet juist: „${it.t}” hoort niet bij ${set.kolommen[k]}. Probeer opnieuw.`, cls:"bad"}; flash = {k, cls:"flash-bad"}; }
+    sel = null; render();
+  }
+  function finish(){
+    const n = set.items.length, pct = Math.round((n - fout.size) / n * 100);
+    saveBest(set.id, pct); endRun(pct);
+    const wrong = set.items.filter(it => fout.has(it.i));
+    const extra = wrong.length ? `<div class="review"><p><b style="color:inherit">Hier vergiste je je eerst:</b></p>${wrong.map(it => `<div>${esc(it.t)} ➜ <b>${esc(set.kolommen[it.k])}</b></div>`).join("")}</div>` : "";
+    resultaat(set.titel, pct, extra, () => { reset(); render(); bind(); }, back);
+  }
+  function bind(){
+    act = {
+      back,
+      pick: d => { const i = +d.i; sel = sel === i ? null : i; msg = ""; render(); },
+      drop: d => drop(+d.k),
+      dragstart: d => { if (d.i !== undefined) sel = +d.i; }
+    };
+  }
+  reset(); render(); bind(); window.scrollTo(0, 0);
+}
+
+/* ---------------- VOLGORDE ---------------- */
+function volgorde(set, back){
+  let pool, ans, checked, toon;
+  function reset(){
+    const idx = set.items.map((_, i) => i);
+    do { pool = shuffle(idx); } while (pool.every((v, i) => v === i) && idx.length > 1);
+    ans = []; checked = false; toon = false;
+    begin("Volgorde", set.titel, set.les);
+  }
+  function render(){
+    const seq = ans.map((v, pos) => {
+      const st = checked ? (v === pos ? "right" : "wrong") : "";
+      const yr = checked && set.jaren && set.jaren[v] ? `<span class="yr">${esc(set.jaren[v])}</span>` : "";
+      return `<button class="card-chip ${st}" data-act="unpick" data-pos="${pos}">${esc(set.items[v])}${yr}</button>`;
+    }).join("") || `<span class="empty">Tik hieronder op wat eerst komt…</span>`;
+    const poolHtml = pool.map(v => `<button class="card-chip" data-act="pick" data-v="${v}">${esc(set.items[v])}</button>`).join("");
+    let bottom = "";
+    if (!checked) bottom = `<div class="row"><button class="btn primary" data-act="check" ${pool.length ? "disabled" : ""}>Controleer</button>${ans.length ? `<button class="btn" data-act="clear">Leegmaken</button>` : ""}</div>`;
+    else {
+      const goed = ans.filter((v, p) => v === p).length;
+      bottom = `<div class="msg ${goed === ans.length ? "good" : "bad"}">${goed} van de ${ans.length} op de juiste plaats.</div>
+        ${toon ? `<div class="review">${set.items.map((t, i) => `<div style="border-left-color:var(--good)">${i + 1}. ${esc(t)}${set.jaren && set.jaren[i] ? ` <b>(${esc(set.jaren[i])})</b>` : ""}</div>`).join("")}</div>` : ""}
+        <div class="row">${goed < ans.length && !toon ? `<button class="btn" data-act="toon">Toon juiste volgorde</button>` : ""}<button class="btn primary" data-act="retry">Opnieuw</button><button class="btn" data-act="back">Terug</button></div>`;
+    }
+    view(shell(set.titel, lesNaam(set.les), `<div class="task">${esc(set.opdracht)}</div><div class="seq">${seq}</div>${pool.length ? `<div class="pool">${poolHtml}</div>` : ""}${bottom}`));
+  }
+  reset(); render(); window.scrollTo(0, 0);
+  act = {
+    back,
+    pick: d => { if (checked) return; const v = +d.v; pool = pool.filter(x => x !== v); ans.push(v); render(); },
+    unpick: d => { if (checked) return; const v = ans.splice(+d.pos, 1)[0]; pool.push(v); render(); },
+    clear: () => { pool = pool.concat(ans); ans = []; render(); },
+    check: () => {
+      checked = true;
+      ans.forEach((v, p) => rec("v|" + set.id + "|" + v, `Volgorde „${set.titel}”: ${set.items[v]}`, "plaats " + (v + 1), v === p));
+      const pct = Math.round(ans.filter((v, p) => v === p).length / ans.length * 100);
+      saveBest(set.id, pct); endRun(pct); render();
+    },
+    toon: () => { toon = true; render(); },
+    retry: () => { reset(); render(); }
+  };
+}
+
+/* ---------------- VERBINDEN ---------------- */
+function verbind(set, back){
+  let L, R, selL, selR, done, fout, bad;
+  function reset(){ const idx = set.paren.map((_, i) => i); L = shuffle(idx); R = shuffle(idx); selL = selR = null; done = new Set(); fout = 0; bad = null; begin("Verbinden", set.titel, set.les); }
+  function render(){
+    if (done.size === set.paren.length) return finish();
+    const side = (arr, s, sel, act) => arr.map(i => {
+      const isDone = done.has(i);
+      const cls = isDone ? "done" : (sel === i ? "sel" : "") + (bad && bad[s] === i ? " flash-bad" : "");
+      return `<button class="card-chip ${cls}" data-act="${act}" data-i="${i}" ${isDone ? "disabled" : ""}>${esc(set.paren[i][s])}</button>`;
+    }).join("");
+    view(shell(set.titel, lesNaam(set.les), `<div class="task">${esc(set.opdracht)}<br><small>Tik links en dan rechts (of omgekeerd).</small></div>
+      <div class="counter"><span>${done.size}/${set.paren.length} verbonden</span><span>${fout ? `✗ ${fout} fout` : ""}</span></div>
+      <div class="match"><div class="side">${side(L, 0, selL, "l")}</div><div class="side">${side(R, 1, selR, "r")}</div></div>`));
+    bad = null;
+  }
+  function attempt(){
+    if (selL === null || selR === null) return render();
+    rec("c|" + set.id + "|" + selL, set.paren[selL][0], set.paren[selL][1], selL === selR);
+    if (selL === selR) done.add(selL); else { fout++; bad = [selL, selR]; }
+    selL = selR = null; render();
+  }
+  function finish(){
+    const n = set.paren.length, pct = Math.max(0, Math.round((n - fout) / n * 100));
+    saveBest(set.id, pct); endRun(pct);
+    const extra = `<div class="review">${set.paren.map(p => `<div style="border-left-color:var(--good)">${esc(p[0])} ➜ <b>${esc(p[1])}</b></div>`).join("")}</div>`;
+    resultaat(set.titel, pct, (fout ? `<p>${fout} keer fout verbonden.</p>` : "") + extra, () => { reset(); bindV(); render(); }, back);
+  }
+  function bindV(){
+    act = {
+      back,
+      l: d => { selL = selL === +d.i ? null : +d.i; attempt(); },
+      r: d => { selR = selR === +d.i ? null : +d.i; attempt(); }
+    };
+  }
+  reset(); bindV(); render(); window.scrollTo(0, 0);
+}
+
+/* ---------------- MEERKEUZE ---------------- */
+function prepQ(q){
+  if (q.o[0] === "Waar") return {...q, opts: q.o, ans: q.a};
+  const idx = shuffle(q.o.map((_, i) => i));
+  return {...q, opts: idx.map(i => q.o[i]), ans: idx.indexOf(q.a)};
+}
+function meerkeuze(){
+  const id = "mc|" + H.id + "|" + les;
+  let qs, n, goed, chosen, wrong;
+  function reset(){ qs = shuffle(H.mc.filter(inItem)).slice(0, 15).map(prepQ); n = 0; goed = 0; chosen = null; wrong = []; begin("Meerkeuze", lesNaam(les) || "Alles", les); }
+  function render(){
+    if (n >= qs.length) {
+      const pct = Math.round(goed / qs.length * 100); saveBest(id, pct); endRun(pct);
+      const extra = wrong.length ? `<div class="review">${wrong.map(q => `<div>${esc(q.v)}<br>➜ <b>${esc(q.opts[q.ans])}</b></div>`).join("")}</div>` : "";
+      return resultaat("Meerkeuze", pct, `<p>${goed} van de ${qs.length} juist.</p>` + extra, () => { reset(); bindM(); render(); }, home);
+    }
+    const q = qs[n];
+    const btns = q.opts.map((o, i) => {
+      let cls = "";
+      if (chosen !== null) { if (i === q.ans) cls = "right"; else if (i === chosen) cls = "wrong"; }
+      return `<button class="${cls}" data-act="kies" data-i="${i}" ${chosen !== null ? "disabled" : ""}>${esc(o)}</button>`;
+    }).join("");
+    view(shell("Meerkeuze", lesNaam(les) || "Alles", `<div class="counter"><span>Vraag ${n + 1} van ${qs.length}</span><span>✓ ${goed}</span></div>
+      <div class="bar-prog"><i style="width:${n / qs.length * 100}%"></i></div>
+      <div class="q"><div class="vraag">${esc(q.v)}</div><div class="ans">${btns}</div>
+      ${chosen !== null ? `<div class="uitleg">${chosen === q.ans ? "✓ Juist! " : "✗ Niet juist. "}${esc(q.u)}</div><div class="row"><button class="btn primary" data-act="next">Volgende →</button></div>` : ""}</div>`));
+  }
+  function bindM(){
+    act = {
+      back: home,
+      kies: d => { if (chosen !== null) return; chosen = +d.i; const q = qs[n]; rec("q|" + q.v, q.v, q.opts[q.ans], chosen === q.ans); if (chosen === q.ans) goed++; else wrong.push(q); render(); },
+      next: () => { n++; chosen = null; render(); window.scrollTo(0, 0); },
+      key: e => { if (chosen !== null && e.key === "Enter") { n++; chosen = null; render(); } }
+    };
+  }
+  reset(); bindM(); render(); window.scrollTo(0, 0);
+}
+
+/* ---------------- GATENTEKST ---------------- */
+function gaten(set, back){
+  const parts = set.tekst.split(/\{([^}]+)\}/);
+  const answers = parts.filter((_, i) => i % 2 === 1);
+  let bank, fill, selGap, checked;
+  function reset(){ bank = shuffle(answers.concat(set.extra || [])).map(w => ({w, used:false})); fill = answers.map(() => null); selGap = null; checked = false; begin("Gatentekst", set.titel, set.les); }
+  function render(){
+    let g = 0;
+    const text = parts.map((p, i) => {
+      if (i % 2 === 0) return esc(p);
+      const gi = g++, b = fill[gi];
+      let cls = selGap === gi ? "sel" : "";
+      if (checked) cls = b !== null && bank[b].w.toLowerCase() === answers[gi].toLowerCase() ? "right" : "wrong";
+      return `<button class="gap ${cls}" data-act="gap" data-g="${gi}">${b !== null ? esc(bank[b].w) : "&nbsp;"}</button>`;
+    }).join("");
+    const bankHtml = bank.map((b, i) => `<button class="card-chip ${b.used ? "used" : ""}" data-act="word" data-b="${i}" ${b.used || checked ? "disabled" : ""}>${esc(b.w)}</button>`).join("");
+    const full = fill.every(x => x !== null);
+    let bottom;
+    if (!checked) bottom = `<div class="row"><button class="btn primary" data-act="check" ${full ? "" : "disabled"}>Controleer</button></div>`;
+    else {
+      const goed = fill.filter((b, gi) => bank[b].w.toLowerCase() === answers[gi].toLowerCase()).length;
+      bottom = `<div class="msg ${goed === answers.length ? "good" : "bad"}">${goed} van de ${answers.length} juist.</div>
+        ${goed < answers.length ? `<div class="review">${answers.map((a, gi) => bank[fill[gi]].w.toLowerCase() === a.toLowerCase() ? "" : `<div>Gat ${gi + 1}: niet „${esc(bank[fill[gi]].w)}” maar <b>${esc(a)}</b></div>`).join("")}</div>` : ""}
+        <div class="row"><button class="btn primary" data-act="retry">Opnieuw</button><button class="btn" data-act="back">Terug</button></div>`;
+    }
+    view(shell(set.titel, lesNaam(set.les), `<div class="task">Tik op een woord om het in het volgende lege vakje te zetten. Tik op een ingevuld vakje om het woord terug te leggen. Let op: er zijn ${(set.extra || []).length} woorden te veel.</div>
+      <div class="gtext">${text}</div>${checked ? "" : `<div class="bank">${bankHtml}</div>`}${bottom}`));
+  }
+  reset(); render(); window.scrollTo(0, 0);
+  act = {
+    back,
+    word: d => {
+      const b = +d.b; if (bank[b].used) return;
+      let gi = selGap !== null && fill[selGap] === null ? selGap : fill.indexOf(null);
+      if (gi < 0) return;
+      fill[gi] = b; bank[b].used = true; selGap = null; render();
+    },
+    gap: d => {
+      if (checked) return; const gi = +d.g;
+      if (fill[gi] !== null) { bank[fill[gi]].used = false; fill[gi] = null; selGap = gi; }
+      else selGap = selGap === gi ? null : gi;
+      render();
+    },
+    check: () => {
+      checked = true;
+      fill.forEach((b, gi) => rec("g|" + set.id + "|" + gi, `Gatentekst „${set.titel}”, gat ${gi + 1}`, answers[gi], bank[b].w.toLowerCase() === answers[gi].toLowerCase()));
+      const goed = fill.filter((b, gi) => bank[b].w.toLowerCase() === answers[gi].toLowerCase()).length;
+      const pct = Math.round(goed / answers.length * 100);
+      saveBest(set.id, pct); endRun(pct); render();
+    },
+    retry: () => { reset(); render(); }
+  };
+}
+
+/* ---------------- MINI-TOETS ---------------- */
+function genQ(card){
+  const pool = shuffle(H.kaarten.filter(c => c.t === card.t && c !== card && c.a !== card.a && c.v !== card.v)).slice(0, 3);
+  let v, juist, fout;
+  if (card.t === "datum") { v = `Wat gebeurde er in ${card.v}?`; juist = card.a; fout = pool.map(c => c.a); }
+  else if (card.t === "persoon") { v = `Wie was dit? „${card.a}”`; juist = card.v; fout = pool.map(c => c.v); }
+  else if (Math.random() < .5) { v = `Wat betekent „${card.v}”?`; juist = card.a; fout = pool.map(c => c.a); }
+  else { v = `Welk begrip past bij: „${card.a}”?`; juist = card.v; fout = pool.map(c => c.v); }
+  return prepQ({v, o:[juist, ...fout], a:0, u:""});
+}
+function toets(){
+  const id = "toets|" + H.id + "|" + les;
+  let qs, n, antwoorden;
+  function reset(){
+    const mc = shuffle(H.mc.filter(inItem)).slice(0, 4).map(prepQ);
+    const kaart = shuffle(H.kaarten.filter(inItem)).slice(0, 10 - mc.length).map(genQ);
+    qs = shuffle(mc.concat(kaart)); n = 0; antwoorden = [];
+    begin("Mini-toets", lesNaam(les) || "Alles", les);
+  }
+  function render(){
+    if (n >= qs.length) {
+      const goed = qs.filter((q, i) => antwoorden[i] === q.ans).length, pct = Math.round(goed / qs.length * 100);
+      saveBest(id, pct); endRun(pct);
+      const wrong = qs.map((q, i) => antwoorden[i] === q.ans ? "" : `<div>${esc(q.v)}<br>Jij: ${esc(q.opts[antwoorden[i]])}<br>➜ <b>${esc(q.opts[q.ans])}</b></div>`).join("");
+      return resultaat("Mini-toets", pct, `<p>${goed} van de ${qs.length} juist.</p>${wrong ? `<div class="review">${wrong}</div>` : ""}`, () => { reset(); bindT(); render(); }, home);
+    }
+    const q = qs[n];
+    view(shell("Mini-toets", (lesNaam(les) || "Alles") + " · de antwoorden zie je op het einde", `<div class="counter"><span>Vraag ${n + 1} van ${qs.length}</span></div>
+      <div class="bar-prog"><i style="width:${n / qs.length * 100}%"></i></div>
+      <div class="q"><div class="vraag">${esc(q.v)}</div><div class="ans">${q.opts.map((o, i) => `<button data-act="kies" data-i="${i}">${esc(o)}</button>`).join("")}</div></div>`));
+  }
+  function bindT(){
+    act = { back: home, kies: d => { const q = qs[n]; antwoorden[n] = +d.i; rec("q|" + q.v, q.v, q.opts[q.ans], +d.i === q.ans); n++; render(); window.scrollTo(0, 0); } };
+  }
+  reset(); bindT(); render(); window.scrollTo(0, 0);
+}
+
+/* ---------------- START (met optionele link #type/id) ---------------- */
+(function start(){
+  const [type, id] = decodeURIComponent(location.hash.slice(1)).split("/");
+  const starters = {sorteer, volgorde, verbind, gaten};
+  if (starters[type]) { for (const HC of HOOFDSTUKKEN) { const s = HC[type].find(x => x.id === id); if (s) { H = HC; return starters[type](s, () => setList(type)); } } return setList(type); }
+  if (type === "kaarten") return kaarten();
+  if (type === "mc") return meerkeuze();
+  if (type === "toets") return toets();
+  home();
+})();
+</script>
+</body>
+</html>
